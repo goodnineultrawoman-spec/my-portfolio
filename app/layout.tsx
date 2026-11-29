@@ -3,6 +3,7 @@ import "./globals.css";
 import "./map-demo.css";
 import "./mobile.css";
 import { GlobalBgmPlayer } from "@/components/global-bgm-player";
+import { PortfolioCursor } from "@/components/portfolio-cursor";
 
 export const metadata: Metadata = {
   title: "Tianjiao Hao — Global Marketing · Brand · GTM",
@@ -31,7 +32,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/fonts/xiaohe.css" />
         <link rel="stylesheet" href="/fonts/cormorant.css" />
       </head>
-      <body>{children}<GlobalBgmPlayer /></body>
+      <body>{children}<GlobalBgmPlayer /><PortfolioCursor /></body>
     </html>
   );
 }

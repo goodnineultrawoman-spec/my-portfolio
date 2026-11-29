@@ -430,9 +430,7 @@
     display: block;
     width: clamp(175px, 13.2vw, 195px);
     height: auto;
-    opacity: .4;
-    filter: saturate(.42) contrast(.7) brightness(1.1);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 66%);
     pointer-events: none;
     user-select: none;
   }
@@ -466,8 +464,6 @@
     top: clamp(82px, 6vw, 98px);
     left: -42px;
     width: clamp(235px, 16.5vw, 270px);
-    opacity: .33;
-    filter: saturate(.27) contrast(.62) brightness(1.1);
     mask-image:
       radial-gradient(ellipse 66% 70% at 43% 46%, #000 26%, rgb(0 0 0 / .8) 52%, transparent 100%),
       linear-gradient(to right, #000 0%, #000 48%, transparent 96%);

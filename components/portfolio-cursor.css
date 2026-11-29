@@ -1,0 +1,63 @@
+html[data-portfolio-cursor],
+html[data-portfolio-cursor] body * {
+  cursor: none !important;
+}
+
+.portfolio-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portfolio-cursor[hidden] { display: none; }
+
+.portfolio-cursor-position,
+.portfolio-cursor-hotspot,
+.portfolio-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.portfolio-cursor-figure {
+  position: absolute;
+  bottom: -1px;
+  left: -26px;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  transform-origin: 50% 95%;
+}
+
+.portfolio-cursor-figure img {
+  display: block;
+  width: 468px;
+  max-width: none;
+  height: 52px;
+}
+
+.portfolio-cursor-hotspot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--foreground);
+  opacity: .65;
+}
+
+.portfolio-cursor-hotspot.is-interactive {
+  width: 6px;
+  height: 6px;
+  background: var(--type-accent);
+  opacity: .9;
+}
+
+.portfolio-cursor-ring {
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  opacity: 0;
+}

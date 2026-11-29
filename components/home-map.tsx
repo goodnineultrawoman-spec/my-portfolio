@@ -271,7 +271,7 @@ export function HomeMap() {
       </div>
     </div>}
     <header className="map-home-header">
-      <img className="map-home-portrait" src="/assets/homepage/portrait-watermark.png" alt="" aria-hidden="true" draggable={false}/>
+      <img className="map-home-portrait" src="/assets/homepage/portrait-flowers.webp" alt="" aria-hidden="true" draggable={false}/>
       <h1><span className="map-home-name-desktop"><span className="map-home-name-english">Violeta Hao</span><span className="map-home-name-chinese">郝天娇</span></span><span className="map-home-name-mobile">Tianjiao Hao</span></h1>
       <div className="map-home-corner">
         <p className="map-home-hint"><span className="map-home-hint-mobile">在地图里，选一处慢慢逛</span></p>
