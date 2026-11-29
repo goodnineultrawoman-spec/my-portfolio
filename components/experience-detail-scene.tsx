@@ -7,9 +7,9 @@ import { CoasterTrainArtwork } from '@/components/coaster-train-artwork';
 
 type ExperienceId = CoasterExperience['id'];
 const illustration = { width: 1448, height: 1086 };
-const notePosition: Record<ExperienceId, { x: number; y: number }> = {
-  baidu: { x: 160, y: 10 },
-  'pixel-punk': { x: 1070, y: 150 },
+const notePosition: Record<ExperienceId, { x: number; y: number; edge: 'top' | 'bottom' }> = {
+  baidu: { x: 160, y: 10, edge: 'top' },
+  'pixel-punk': { x: 1070, y: 275, edge: 'bottom' },
 };
 
 export function ExperienceDetailScene() {
@@ -121,6 +121,14 @@ export function ExperienceDetailScene() {
     top: `${point.y / illustration.height * 100}%`,
   });
 
+  function noteStyle(id: ExperienceId) {
+    const { x, y, edge } = notePosition[id];
+    return {
+      left: `${x / illustration.width * 100}%`,
+      [edge]: `${(edge === 'top' ? y : illustration.height - y) / illustration.height * 100}%`,
+    };
+  }
+
   return <main className="carousel-detail experience-detail">
     <nav className="detail-nav" aria-label="场景导航">
       <Link href="/" onClick={() => sessionStorage.setItem('return-to-coaster', '1')} className="return-map">← 返回地图</Link>
@@ -162,7 +170,7 @@ export function ExperienceDetailScene() {
           type="button"
           className={`experience-note experience-note-${item.id}${activeId === item.id ? ' is-active' : ''}${previewId === item.id ? ' is-preview' : ''}`}
           ref={element => { noteRefs.current[item.id] = element; }}
-          style={pointStyle(notePosition[item.id])}
+          style={noteStyle(item.id)}
           aria-controls={`experience-${item.id}`}
           aria-pressed={activeId === item.id}
           onMouseEnter={() => setPreviewId(item.id)}

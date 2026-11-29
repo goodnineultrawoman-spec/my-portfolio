@@ -1344,6 +1344,7 @@
   color: #666960;
   transition: color .22s ease;
 }
+.experience-note-pixel-punk .experience-note-company { word-break: keep-all; }
 .experience-note-meta,
 .experience-note-summary {
   display: block;
@@ -1417,7 +1418,7 @@
   .experience-art { margin-top: 80px; }
   .experience-note { width: 34%; align-items: flex-start; gap: 10px; }
   .experience-note-number { flex: none; color: var(--type-accent); font-size: var(--type-primary-size); line-height: 1.2; }
-  .experience-note-company { color: var(--type-heading); font-family: var(--editorial-mixed); font-size: var(--type-section-size); font-weight: 400; line-height: var(--type-section-line); white-space: normal; }
+  .experience-note-company { color: var(--type-heading); font-family: var(--editorial-mixed); font-size: clamp(18px, 3cqw, 22px); font-weight: 400; line-height: var(--type-section-line); white-space: normal; }
   .experience-note-role,
   .experience-note-meta { display: block; margin-top: 3px; color: var(--type-muted); font-size: var(--type-meta-size); line-height: 1.35; white-space: normal; }
   .experience-note:hover .experience-note-company,
