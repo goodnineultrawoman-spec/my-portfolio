@@ -1,0 +1,65 @@
+.map-opening-effects { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .homepage-intro-play .map-home {
+    --opening-time: 0;
+    --opening-copy: clamp(0, calc((var(--opening-time) - 3.48) * 1.35), 1);
+  }
+
+  .homepage-intro-play .map-opening-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .homepage-intro-play body:has(.map-home) > .bgm-toggle {
+    visibility: var(--opening-music-visibility, hidden);
+    opacity: calc(var(--bgm-opacity) * var(--opening-music, 0));
+    transition-property: color;
+  }
+
+  .homepage-intro-play body:has(.map-home) > .bgm-toggle .bgm-toggle-hint {
+    animation-play-state: paused;
+  }
+
+  .homepage-intro-play .map-home :is(.map-notes, .map-connectors, .map-mobile-connectors) {
+    opacity: var(--opening-copy);
+    pointer-events: none;
+  }
+
+  .homepage-intro-play .map-home .map-note { pointer-events: none; }
+
+  .homepage-intro-play .map-facility-carousel { --facility-opening: 1.45; }
+  .homepage-intro-play .map-facility-coaster { --facility-opening: 2.10; }
+  .homepage-intro-play .map-facility-snack { --facility-opening: 2.65; }
+  .homepage-intro-play .map-facility-ferris { --facility-opening: 3.16; }
+  .homepage-intro-play .map-facility-contact { --facility-opening: 3.61; }
+
+  .homepage-intro-play .map-home :is(.map-facility, .map-fold-facility) {
+    --facility-pigment: clamp(0, calc((var(--opening-time) - var(--facility-opening, 0)) * 1.55), 1);
+  }
+
+  @media (min-width: 701px) {
+    .homepage-intro-play .map-home .map-fold-facility-art {
+      opacity: var(--facility-pigment);
+      scale: calc(.965 + var(--facility-pigment) * .035);
+      transform-origin: center 80%;
+    }
+
+    .homepage-intro-play .map-home :is(.map-home-portrait, .map-home-header h1, .map-home-cover-subtitle),
+    .homepage-intro-play .map-home .map-home-header::before {
+      opacity: var(--opening-copy);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .homepage-intro-play .map-home .map-facility {
+      opacity: var(--facility-pigment);
+      transition: none;
+    }
+  }
+}

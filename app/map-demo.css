@@ -42,7 +42,6 @@
 }
 
 .map-home-corner { display: contents; }
-.welcome-intro { display: none; }
 
 .map-home-portrait,
 .map-home-name-desktop,
@@ -252,7 +251,7 @@
   letter-spacing: .025em;
 }
 
-/* Desktop paper and fold treatment. Mobile keeps its existing map layout. */
+/* Desktop artwork and map layout. */
 @media (min-width: 701px) {
   .map-home { background: #f8f5f1; }
   .map-home .map-canvas { z-index: 3; background: transparent; }
@@ -479,155 +478,6 @@
     top: calc(clamp(205px, 14.3vw, 235px) + 107px);
     left: clamp(130px, calc(196px - 3.3vw), 150px);
     width: 120px;
-  }
-}
-
-@media (min-width: 1400px) and (prefers-reduced-motion: no-preference) {
-  .homepage-intro-play .map-home-header::before {
-    animation: map-divider-arrive .8s ease 3.25s both;
-  }
-}
-
-@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
-  .homepage-intro-play .welcome-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgb(248 245 241 / .66);
-    pointer-events: none;
-    animation: welcome-mist 1.5s ease-in-out both;
-  }
-  .homepage-intro-play .welcome-intro::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-    animation: welcome-mist-blur 1.5s ease-in-out both;
-  }
-  /* The folded leaf shows its blank reverse. Let the existing printed map show faintly
-     through that leaf only while the Welcome mist is present. */
-  .homepage-intro-play .map-home.is-intro-folding .map-canvas {
-    clip-path: inset(0 33.333% 0 33.333%);
-    filter: blur(2px);
-    animation: welcome-map-impression 1.5s ease-in-out both;
-  }
-  .homepage-intro-play .map-home.is-intro-folding .map-canvas .map-environment,
-  .homepage-intro-play .map-home.is-intro-folding .map-canvas .map-facility > .map-facility-original {
-    visibility: visible;
-  }
-  .welcome-intro-group {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 21px;
-    width: max-content;
-    color: var(--foreground);
-    animation: welcome-copy-arrive 1.5s ease-in-out both;
-  }
-  .welcome-intro-group p {
-    margin: 0;
-    font-family: var(--english);
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: .035em;
-    white-space: nowrap;
-  }
-  .welcome-intro-line {
-    display: block;
-    width: 65px;
-    height: 1px;
-    background: var(--foreground);
-    opacity: .52;
-    animation: welcome-line-arrive 1.5s ease-in-out both;
-  }
-  .welcome-intro-line:first-child { transform-origin: right center; }
-  .welcome-intro-line:last-child { transform-origin: left center; }
-  .homepage-intro-play .map-home-portrait { --intro-rise: 4px; animation: map-cover-line-arrive .8s ease 3.25s both; }
-  .homepage-intro-play .map-home-name-english { animation: map-cover-line-arrive .76s ease 3.35s both; }
-  .homepage-intro-play .map-home-name-chinese { --intro-rise: 4px; animation: map-cover-line-arrive .72s ease 3.51s both; }
-  .homepage-intro-play .map-home-header .map-home-cover-subtitle { --intro-rise: 5px; animation: map-cover-line-arrive .72s ease 3.68s both; }
-  .homepage-intro-play .map-home:not(.is-intro-ready) .map-canvas { pointer-events: none; }
-  .homepage-intro-play .map-home:not(.is-intro-ready) .map-note { pointer-events: none; }
-  .homepage-intro-play .map-home .map-connectors,
-  .homepage-intro-play .map-home .map-notes { animation: map-notes-arrive 2.8s ease 1.3s both; }
-
-  .homepage-intro-play .map-home.is-intro-awakening .map-fold-facility-art {
-    animation: map-facility-awaken 1350ms ease-in-out both;
-    animation-delay: var(--awakening-delay, 0ms);
-  }
-  .homepage-intro-play .map-facility-coaster { --awakening-delay: 0ms; }
-  .homepage-intro-play .map-facility-carousel { --awakening-delay: 70ms; }
-  .homepage-intro-play .map-facility-ferris { --awakening-delay: 140ms; }
-  .homepage-intro-play .map-facility-snack { --awakening-delay: 210ms; }
-  .homepage-intro-play .map-facility-contact { --awakening-delay: 280ms; }
-
-  .homepage-intro-play .map-fold-panel-1 { z-index: 3; transform-origin: right center; animation: map-left-leaf 2.8s cubic-bezier(.25,.45,.22,1) 1.3s both; }
-  .homepage-intro-play .map-fold-panel-2 { z-index: 1; }
-  .homepage-intro-play .map-fold-panel-3 { z-index: 2; transform-origin: left center; animation: map-right-leaf 2.8s cubic-bezier(.25,.45,.22,1) 1.3s both; }
-
-  @keyframes map-left-leaf {
-    0%, 18% { transform: rotateY(180deg); }
-    64%, 100% { transform: rotateY(0); }
-  }
-  @keyframes map-right-leaf {
-    0%, 43% { transform: rotateY(-180deg); }
-    90%, 100% { transform: rotateY(0); }
-  }
-  @keyframes map-facility-awaken {
-    0%, 8%, 100% {
-      transform: translateY(0) scale(1);
-      filter: brightness(1) drop-shadow(0 0 0 rgb(223 187 147 / 0));
-    }
-    52% {
-      transform: translateY(-4px) scale(1.015);
-      filter: brightness(1.06) drop-shadow(0 0 6px rgb(223 187 147 / .18));
-    }
-    62% {
-      transform: translateY(-3.6px) scale(1.013);
-      filter: brightness(1.052) drop-shadow(0 0 5px rgb(223 187 147 / .15));
-    }
-  }
-  @keyframes map-notes-arrive {
-    0%, 86% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-  @keyframes map-cover-line-arrive {
-    from { opacity: 0; transform: translateY(var(--intro-rise, 6px)); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes map-divider-arrive {
-    from { opacity: 0; transform: rotate(16deg); }
-    to { opacity: 1; transform: rotate(16deg); }
-  }
-  @keyframes welcome-mist {
-    0% { background-color: rgb(248 245 241 / .66); }
-    60% { background-color: rgb(248 245 241 / .58); }
-    100% { background-color: rgb(248 245 241 / 0); }
-  }
-  @keyframes welcome-map-impression {
-    0%, 55% { opacity: .55; }
-    100% { opacity: 0; }
-  }
-  @keyframes welcome-mist-blur {
-    0% { opacity: 1; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
-    60% { opacity: 1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    100% { opacity: 0; backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); }
-  }
-  @keyframes welcome-copy-arrive {
-    0% { opacity: 0; transform: translateY(5px); }
-    20%, 63% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-3px); }
-  }
-  @keyframes welcome-line-arrive {
-    0%, 12% { opacity: 0; transform: scaleX(.85); }
-    30%, 63% { opacity: .52; transform: scaleX(1); }
-    100% { opacity: 0; transform: scaleX(1); }
   }
 }
 

@@ -1,7 +1,6 @@
-/* Phone-only layout. Existing desktop styles and animation clocks are retained. */
+/* Phone-only layout. */
 .mobile-only,
 .mobile-map-art,
-.mobile-map-roll-edge,
 .map-mobile-connectors { display: none; }
 
 @media (max-width: 700px) {
@@ -33,42 +32,8 @@
   }
   .map-home .map-home-header .map-home-hint { display: none; }
   .map-home .map-composition { width: 100%; margin: 0; aspect-ratio: 941 / 1672; container-type: inline-size; }
-  /* Reveal the existing map, facilities and labels as one continuous sheet of paper. */
-  .map-home.is-mobile-intro-preparing:not(.is-intro-ready) :is(.map-scroll, .map-notes, .map-mobile-connectors) { clip-path: inset(0 0 calc(100% - 24px)); }
-  .map-home.is-mobile-intro-unrolling:not(.is-intro-ready) :is(.map-scroll, .map-notes, .map-mobile-connectors) {
-    animation: mobile-map-unroll var(--mobile-open-duration) cubic-bezier(.42, 0, .28, 1) var(--mobile-open-delay) both;
-    will-change: clip-path;
-  }
-  .map-home:not(.is-intro-ready) .map-composition { pointer-events: none; }
   .map-home:not(.is-intro-ready) .mobile-map-art * { animation-play-state: paused; }
   .map-home:not(.is-intro-ready) .map-facility-contact > .map-facility-original { animation-play-state: paused; }
-  .map-home .mobile-map-roll-edge {
-    display: block; position: absolute; z-index: 8; left: 18px; right: 18px; top: 24px;
-    height: 36px; transform: translateY(-100%); pointer-events: none;
-    border-radius: 18px / 50%;
-    background: linear-gradient(to bottom, #ded7cb 0%, #f7f4f0 20%, #f7f4f0 48%, #ece7de 78%, #ded7cb 100%);
-    box-shadow: 0 6px 12px rgb(93 84 66 / .1);
-  }
-  .map-home .mobile-map-roll-edge::before,
-  .map-home .mobile-map-roll-edge::after {
-    content: ''; position: absolute; top: 3px; bottom: 3px; width: 9px;
-    border: 1px solid rgb(93 84 66 / .15); border-radius: 50%;
-    background: linear-gradient(to right, #ded7cb, #f7f4f0);
-  }
-  .map-home .mobile-map-roll-edge::before { left: 3px; }
-  .map-home .mobile-map-roll-edge::after { right: 3px; }
-  .map-home.is-mobile-intro-unrolling .mobile-map-roll-edge {
-    animation: mobile-map-roll-edge var(--mobile-open-duration) cubic-bezier(.42, 0, .28, 1) var(--mobile-open-delay) both;
-  }
-  @keyframes mobile-map-unroll {
-    from { clip-path: inset(0 0 calc(100% - 24px)); }
-    to { clip-path: inset(0); }
-  }
-  @keyframes mobile-map-roll-edge {
-    0% { top: 24px; left: 18px; right: 18px; opacity: 1; }
-    88% { opacity: 1; }
-    100% { top: 100%; left: 0; right: 0; opacity: 0; }
-  }
   .map-home .map-scroll { position: absolute; inset: 0; width: 100%; height: 100%; }
   .map-home .map-canvas { height: 100%; aspect-ratio: 941 / 1672; background: transparent; }
   .map-home .map-environment {
@@ -76,7 +41,6 @@
     mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
   }
   .map-home .map-fold-intro,
-  .map-home .welcome-intro,
   .map-home .map-connectors { display: none; }
   .map-home .map-facility {
     left: var(--mobile-left) !important; top: var(--mobile-top) !important;
@@ -101,9 +65,6 @@
   .map-home.is-mobile-art-ready .map-facility-contact > .map-facility-original { animation: mobile-contact-drift 7s ease-in-out infinite; }
   @keyframes mobile-contact-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
   @media (prefers-reduced-motion: reduce) {
-    .map-home.is-mobile-intro-preparing :is(.map-scroll, .map-notes, .map-mobile-connectors),
-    .map-home.is-mobile-intro-unrolling :is(.map-scroll, .map-notes, .map-mobile-connectors) { animation: none; clip-path: none; }
-    .map-home .mobile-map-roll-edge { display: none; }
     .map-home.is-mobile-art-ready .map-facility-contact > .map-facility-original { animation: none; }
     .map-home .mobile-map-art, .map-home .map-facility > .map-facility-original { transition: none; }
   }

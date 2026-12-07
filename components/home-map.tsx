@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import layout from '@/data/homepage-layout.json';
 import { HomeFacilityArtwork } from '@/components/home-facility-artwork';
+import { HomeScrollOpening } from '@/components/home-scroll-opening';
 import { usePhoneLayout } from '@/hooks/use-phone-layout';
 
 type Facility = {
@@ -20,9 +21,8 @@ type Facility = {
 
 const composition = { width: 1900, height: 1320 };
 const mapOrigin = { x: 150, y: 180 };
-// Three equal paper leaves collapse onto the center leaf during the intro.
+// The desktop artwork is printed across three adjacent leaves.
 const foldEdges = [0, 1 / 3, 2 / 3, 1];
-const mobileOpeningTiming = { hold: 800, unfold: 3800 };
 
 const facilities: Facility[] = [
   { id: 'carousel', source: '旋转木马', english: 'ABOUT ME', chinese: '关于我', number: '01', noteXY: [34, 945], lineStart: [140, 990], targetRatio: [.52, .9] },
@@ -49,151 +49,34 @@ const mobileStops: Record<string, { x: number; y: number; width: number; label: 
 export function HomeMap() {
   const phone = usePhoneLayout();
   const [phoneArtReady, setPhoneArtReady] = useState(false);
-  const [mobileIntroPhase, setMobileIntroPhase] = useState<'preparing' | 'unrolling' | 'ready'>('preparing');
-  const mobileOpeningRef = useRef(false);
   const router = useRouter();
   const [activeFacility, setActiveFacility] = useState<string | null>(null);
   const [approachingFacility, setApproachingFacility] = useState<string | null>(null);
   const [living, setLiving] = useState(false);
-  const [introPhase, setIntroPhase] = useState<'folding' | 'awakening' | 'ready'>('folding');
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [introPhase, setIntroPhase] = useState<'waiting' | 'playing' | 'ready'>('waiting');
   const mapScrollRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLAnchorElement>(null);
   const coasterRef = useRef<HTMLAnchorElement>(null);
   const ferrisRef = useRef<HTMLAnchorElement>(null);
   const snackRef = useRef<HTMLAnchorElement>(null);
   const contactRef = useRef<HTMLAnchorElement>(null);
-  const introVisitRef = useRef(false);
   const approachTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const approachingRef = useRef(false);
 
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    let hasPlayedOpening = false;
-    try { hasPlayedOpening = sessionStorage.getItem('openingPlayed') === 'true'; } catch { /* Session storage may be unavailable. */ }
-    if (hasPlayedOpening) {
-      introVisitRef.current = false;
-      root.classList.remove('homepage-intro-play');
-    } else if (root.classList.contains('homepage-intro-play')) {
-      introVisitRef.current = true;
-    }
-    if (introVisitRef.current) root.classList.add('homepage-intro-play');
-
-    let cancelled = false;
-    let foldFallback: ReturnType<typeof setTimeout> | undefined;
-    let awakeningFallback: ReturnType<typeof setTimeout> | undefined;
-    let welcomeFallback: ReturnType<typeof setTimeout> | undefined;
-    let phoneReadyFrame: number | undefined;
-    const foldPanel = mapScrollRef.current?.querySelector('.map-fold-panel-3');
-    const lastAwakening = mapScrollRef.current?.querySelector('.map-fold-facility-contact .map-fold-facility-art');
-
-    if (window.matchMedia('(min-width: 701px)').matches) {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (introVisitRef.current && !reducedMotion) {
-        welcomeFallback = setTimeout(() => {
-          if (!cancelled) setShowWelcome(false);
-        }, 1550);
-        // The folded leaves remain the final visual layer; decode their artwork before motion starts.
-        const sources = new Set(Array.from(mapScrollRef.current?.querySelectorAll('img[src], image[href]') ?? [])
-          .map(image => image.getAttribute('src') ?? image.getAttribute('href'))
-          .filter((src): src is string => Boolean(src)));
-        const resourcesReady = Promise.allSettled([
-          ...Array.from(sources, src => { const image = new Image(); image.src = src; return image.decode(); }),
-          document.fonts.ready,
-        ]);
-        let foldFinished = false;
-        let awakeningFinished = false;
-        const finishAwakening = () => {
-          if (cancelled || awakeningFinished) return;
-          awakeningFinished = true;
-          if (awakeningFallback) clearTimeout(awakeningFallback);
-          setIntroPhase('ready');
-          setLiving(true);
-          try { sessionStorage.setItem('openingPlayed', 'true'); } catch { /* Keep the map usable without storage. */ }
-        };
-        const onAwakeningEnd = (event: Event) => {
-          if (event.target === lastAwakening && (event as AnimationEvent).animationName === 'map-facility-awaken') finishAwakening();
-        };
-        lastAwakening?.addEventListener('animationend', onAwakeningEnd);
-        const finishFold = () => {
-          if (foldFinished) return;
-          foldFinished = true;
-          if (foldFallback) clearTimeout(foldFallback);
-          void resourcesReady.then(() => {
-            if (cancelled) return;
-            setIntroPhase('awakening');
-            awakeningFallback = setTimeout(finishAwakening, 1850);
-          });
-        };
-        const onFoldEnd = (event: Event) => {
-          if (event.target === foldPanel && (event as AnimationEvent).animationName === 'map-right-leaf') finishFold();
-        };
-        foldPanel?.addEventListener('animationend', onFoldEnd);
-        // The animation event may have fired before hydration on a slow device.
-        foldFallback = setTimeout(finishFold, 4300);
-        return () => {
-          cancelled = true;
-          root.classList.remove('homepage-intro-play');
-          foldPanel?.removeEventListener('animationend', onFoldEnd);
-          lastAwakening?.removeEventListener('animationend', onAwakeningEnd);
-          if (foldFallback) clearTimeout(foldFallback);
-          if (awakeningFallback) clearTimeout(awakeningFallback);
-          if (welcomeFallback) clearTimeout(welcomeFallback);
-          if (approachTimerRef.current) clearTimeout(approachTimerRef.current);
-        };
-      }
-      if (reducedMotion && introVisitRef.current) {
-        root.classList.remove('homepage-intro-play');
-        try { sessionStorage.setItem('openingPlayed', 'true'); } catch { /* Keep the map usable without storage. */ }
-      }
-      setShowWelcome(false);
-      setIntroPhase('ready');
-      setLiving(true);
-    } else {
-      root.classList.remove('homepage-intro-play');
-      mobileOpeningRef.current = !hasPlayedOpening && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      phoneReadyFrame = requestAnimationFrame(() => {
-        setShowWelcome(false);
-        if (!mobileOpeningRef.current) {
-          setMobileIntroPhase('ready');
-          setIntroPhase('ready');
-          setLiving(true);
-          try { sessionStorage.setItem('openingPlayed', 'true'); } catch { /* Keep the map usable without storage. */ }
-        }
-      });
-    }
-
-    return () => {
-      cancelled = true;
-      root.classList.remove('homepage-intro-play');
-      if (welcomeFallback) clearTimeout(welcomeFallback);
-      if (phoneReadyFrame !== undefined) cancelAnimationFrame(phoneReadyFrame);
-      if (approachTimerRef.current) clearTimeout(approachTimerRef.current);
-    };
-  }, []);
-
-  const finishMobileOpening = useCallback(() => {
-    mobileOpeningRef.current = false;
-    setMobileIntroPhase('ready');
+  const startOpening = useCallback(() => setIntroPhase('playing'), []);
+  const finishOpening = useCallback(() => {
     setIntroPhase('ready');
     setLiving(true);
     try { sessionStorage.setItem('openingPlayed', 'true'); } catch { /* Keep the map usable without storage. */ }
   }, []);
 
-  useEffect(() => {
-    if (mobileIntroPhase !== 'unrolling') return;
-    // Covers interrupted animation events without enabling interactions during the reveal.
-    const fallback = setTimeout(finishMobileOpening, mobileOpeningTiming.hold + mobileOpeningTiming.unfold + 250);
-    return () => clearTimeout(fallback);
-  }, [mobileIntroPhase, finishMobileOpening]);
+  useEffect(() => () => {
+    if (approachTimerRef.current) clearTimeout(approachTimerRef.current);
+  }, []);
 
   useEffect(() => {
-    if (!phone) {
-      if (mobileOpeningRef.current && window.matchMedia('(min-width: 701px)').matches) finishMobileOpening();
-      return;
-    }
+    if (!phone) return;
     let cancelled = false;
-    let readyFrame: number | undefined;
     const sources = new Set(Array.from(mapScrollRef.current?.querySelectorAll('.map-canvas img[src], .map-canvas image[href]') ?? [])
       .map(element => element instanceof HTMLImageElement ? element.currentSrc || element.src : element.getAttribute('href'))
       .filter((src): src is string => Boolean(src)));
@@ -204,12 +87,9 @@ export function HomeMap() {
     ]).then(() => {
       if (cancelled) return;
       setPhoneArtReady(true);
-      readyFrame = requestAnimationFrame(() => {
-        if (!cancelled && mobileOpeningRef.current) setMobileIntroPhase('unrolling');
-      });
     });
-    return () => { cancelled = true; if (readyFrame !== undefined) cancelAnimationFrame(readyFrame); };
-  }, [phone, finishMobileOpening]);
+    return () => { cancelled = true; };
+  }, [phone]);
 
   useEffect(() => {
     const updateVisibility = () => document.documentElement.classList.toggle('homepage-hidden', document.hidden);
@@ -263,13 +143,7 @@ export function HomeMap() {
     onClick: (event: MouseEvent<HTMLAnchorElement>) => approach(event, id),
   });
 
-  return <main className={`map-home${living ? ' is-living' : ''}${phoneArtReady ? ' is-mobile-art-ready' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase} is-mobile-intro-${mobileIntroPhase}`}>
-    {showWelcome && <div className="welcome-intro" aria-hidden="true">
-      <div className="welcome-intro-group">
-        <span className="welcome-intro-line"/>
-        <span className="welcome-intro-line"/>
-      </div>
-    </div>}
+  return <main className={`map-home${living ? ' is-living' : ''}${phoneArtReady ? ' is-mobile-art-ready' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase}`}>
     <header className="map-home-header">
       <img className="map-home-portrait" src="/assets/homepage/portrait-flowers.webp" alt="" aria-hidden="true" draggable={false}/>
       <h1><span className="map-home-name-desktop"><span className="map-home-name-english">Violeta Hao</span><span className="map-home-name-chinese">郝天娇</span></span><span className="map-home-name-mobile">Tianjiao Hao</span></h1>
@@ -277,12 +151,7 @@ export function HomeMap() {
         <p className="map-home-hint"><span className="map-home-hint-mobile">在地图里，选一处慢慢逛</span></p>
       </div>
     </header>
-    <div className="map-composition" style={{
-      '--mobile-open-delay': `${mobileOpeningTiming.hold}ms`,
-      '--mobile-open-duration': `${mobileOpeningTiming.unfold}ms`,
-    } as CSSProperties} inert={phone && introPhase !== 'ready'} onAnimationEnd={event => {
-      if (event.target === mapScrollRef.current && event.animationName === 'mobile-map-unroll') finishMobileOpening();
-    }}>
+    <div className="map-composition" inert={introPhase === 'playing'}>
       <div className="map-scroll" ref={mapScrollRef}>
         <div className="map-canvas" id="park-map" aria-label="手绘游园地图，五个设施分别为独立图层">
           <picture>
@@ -376,7 +245,7 @@ export function HomeMap() {
           return <Link key={facility.id} href={facilityHref[facility.id]} className={className} style={style} aria-label={`进入${facility.source} · ${facility.english} · ${facility.chinese}`} {...interaction(facility.id)}>{content}</Link>;
         })}
       </nav>
-      {phone && introPhase !== 'ready' && <span className="mobile-map-roll-edge" aria-hidden="true"/>}
     </div>
+    {introPhase !== 'ready' && <HomeScrollOpening mapRef={mapScrollRef} onStart={startOpening} onFinish={finishOpening}/>}
   </main>;
 }
