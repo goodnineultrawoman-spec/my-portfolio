@@ -1,0 +1,141 @@
+/* Paper covers, shared by both park navigation modes. */
+.album-cover, .album-view { --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E"); }
+.album-cover { flex: none; display: block; width: 100%; aspect-ratio: 1.32; position: relative; isolation: isolate; color: var(--ink); background: var(--paper); border-radius: 1.3% .65% .65% 1.3%; box-shadow: 0 .6px .9px #55484238,0 2px 0 -1px #fcf9ef,0 3px 0 -1px #a197806b,0 4px 0 -1px var(--paper),.5px 5px 1px -1px #71675c40,2px 8px 8px -4px #6057441a,3px 17px 24px -8px #60574419,inset 0 1px 1px #ffffff91; container-type: inline-size; }
+.album-cover::before,.album-cover::after { content:""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.album-cover::before { background: linear-gradient(90deg,#392d201a,transparent .5%,#fff5 1.1%,transparent 2.7%,#4b3b2914 4.25%,#fffa 4.65%,#49372210 5.1%,transparent 6.3%),linear-gradient(152deg,#fff3,transparent 74%,#4b3b2906); }
+.album-cover::after { background: var(--grain); opacity: .29; mix-blend-mode: multiply; }
+.album-cover .cover-art { position: absolute; inset: 0 0 0 4%; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.album-cover svg { height: 19.6cqw; width: 24.6cqw; overflow: visible; color: var(--line); stroke: currentColor; stroke-width: 1.38; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.album-cover .cover-art > span { margin: 3.5cqw 0 0; font: italic 400 8.8cqw/1.08 'Cormorant Garamond','Times New Roman',serif; letter-spacing: -.02em; }
+
+.album-cover .wash { fill: currentColor; fill-opacity: .13; }
+.album-cover .light { fill: #fffcf5; fill-opacity: .76; }
+.album-cover .ink { fill: currentColor; stroke: none; }
+.album-cover .thin { stroke-width: .91; }
+.album-cover .shade { fill: currentColor; fill-opacity: .52; stroke-width: 1.1; }
+
+button.album-cover[aria-expanded="true"] { opacity: 0; }
+.photography-covers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 700px);
+  gap: 6%;
+  margin: 3svh auto;
+  padding: 4px 2% 16px;
+}
+.interest-page button.album-cover {
+  width: min(86%, 43svh, 425px);
+  margin: 3.2svh auto 3.5svh;
+}
+.interests-page button.album-cover {
+  width: min(88%, 55svh, 480px);
+  place-self: center;
+  margin: auto;
+}
+@media (max-width: 700px) {
+  .interests-page button.album-cover { margin-block: 26px; }
+}
+@media (hover: hover) and (prefers-reduced-motion:no-preference) {
+  button.album-cover { transition: translate .3s; }
+  button.album-cover:hover { translate: 0 -4px; }
+}
+
+/* The modal is in the browser's top layer, above the park's custom pointer. */
+html:has(.album-view[open]) { overflow: hidden; }
+html[data-portfolio-cursor] body .album-view,
+html[data-portfolio-cursor] body .album-view * { cursor: auto !important; }
+html[data-portfolio-cursor] body .album-view :is(button:enabled, button:enabled *, .shot, .shot *) { cursor: pointer !important; }
+html:has(.album-view[open]) .portfolio-cursor { visibility: hidden; }
+dialog.album-view { touch-action: pinch-zoom; overscroll-behavior: contain; }
+dialog.album-view { --leaf: min(72vw,107svh,1180px); --tall: min(76svh,64vw,860px); --axis: calc(50% + var(--leaf) * .096); --angle: -98deg; --speed: 1.08s; --ease: cubic-bezier(.39,.05,.17,1); overflow: hidden; position: fixed; inset: 0; padding: 0; border: 0; max-height: none; max-width: none; height: 100dvh; width: 100vw; margin: 0; background: transparent; color: #604e45; font: 400 21px 'Cormorant Garamond',Georgia,serif; }
+dialog.album-view::backdrop { background: transparent; }
+.album-view button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.album-view button:disabled { opacity: .22; cursor: default; }
+.album-view .desk { position: absolute; inset: 0; opacity: 0; transition: opacity .38s; background: linear-gradient(124deg,#e5ddd0 0,#f7f4ee 30%,#f3eee6 68%,#e9e2d8); isolation: isolate; }
+.album-view .shade-tree{position:absolute;top:-4vw;left:-6vw;width:53vw;height:48vw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 490'%3E%3Cg fill='%2349402e'%3E%3Cpath d='M-20 427Q8 205 71 156T201 88Q301 52 318-6Q291 39 190 79Q66 102 13 220'/%3E%3Cpath d='M43 196Q114 135 176 169T285 215Q244 210 177 175T43 205'/%3E%3Cpath d='M105 133Q151 42 180-40Q169 40 105 146'/%3E%3Cellipse rx='56' ry='18' transform='translate(105 254) rotate(75)'/%3E%3Cellipse rx='69' ry='21' transform='translate(170 208) rotate(54)'/%3E%3Cellipse rx='40' ry='13' transform='translate(256 200) rotate(18)'/%3E%3Cellipse rx='62' ry='18' transform='translate(108 71) rotate(66)'/%3E%3Cellipse rx='56' ry='13' transform='translate(183 37) rotate(-37)'/%3E%3Cellipse rx='55' ry='19' transform='translate(224 109) rotate(17)'/%3E%3Cellipse rx='63' ry='18' transform='translate(295 62) rotate(12)'/%3E%3Cellipse rx='58' ry='17' transform='translate(352 17) rotate(-12)'/%3E%3Cellipse rx='54' ry='18' transform='translate(70 335) rotate(65)'/%3E%3Cellipse rx='60' ry='20' transform='translate(66 118) rotate(85)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:blur(1vw);opacity:.13}
+.album-view .shade-tree.end { inset: auto -13vw -10vw auto; transform: rotate(180deg); opacity: .085; }
+.album-view .desk:after, .album-view .page:after, .album-view .face:after { content:""; position: absolute; inset: 0; background: var(--grain); mix-blend-mode: multiply; opacity: .16; pointer-events: none; }
+.album-view.show .desk { opacity: 1; }
+.album-view .ui { opacity: 0; transition: opacity .25s; }
+.album-view.flat .ui { opacity: 1; transition-delay: .26s; }
+.album-view .title { position: absolute; left: var(--axis); bottom: calc(51% + var(--tall) * .5 + 5.5svh); translate: -50% 50%; font: italic 400 clamp(26px,4.5svh,48px)/1 'Cormorant Garamond',Georgia,serif; white-space: nowrap; color: var(--ink); letter-spacing: -.025em; }
+.album-view .close { width: 50px; height: 50px; position: absolute; right: 3%; top: 4%; z-index: 10; }
+.album-view .close:after, .album-view .close:before { content:""; width: 25px; height: 1.2px; position: absolute; top: 50%; left: 25%; background: currentColor; rotate: 45deg; }
+.album-view .close:after { rotate: -45deg; }
+.album-view nav { position: absolute; top: calc(49% + var(--tall) * .5 + 6.6svh); left: var(--axis); translate: -50% -50%; display: flex; align-items: center; gap: 1em; white-space: nowrap; }
+.album-view nav button { padding: 12px; transition: transform .25s; }
+.album-view nav svg { fill: none; stroke: currentColor; height: 19px; width: 44px; display: block; stroke-width: 1.3; color: inherit; }
+.album-view .prev svg { rotate: 180deg; }
+.album-view .prev:hover:not(:disabled) { transform: translateX(-4px); }
+.album-view .next:hover:not(:disabled) { transform: translateX(4px); }
+.album-view output { display: flex; align-items: baseline; justify-content: center; gap: .56em; font-variant-numeric: lining-nums; font-size: 22px; }
+.album-view output i { color: #aa9a8c; font-weight: 400; }
+.album-view output span { width: 1em; text-align: center; }
+.album-view .total { opacity: .75; }
+.album-view .stage { position: absolute; left: calc(var(--axis) - var(--leaf) * .5); top: 49%; width: var(--leaf); height: var(--tall); translate: 0 -50%; perspective: calc(9 * var(--leaf)); perspective-origin: 40% 48%; }
+.album-view .book { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.32,.02,.18,1); }
+.album-view .board, .album-view .page, .album-view .lid, .album-view .face, .album-view .turn, .album-view .side, .album-view .cast { position: absolute; inset: 0; pointer-events: none; }
+.album-view .board, .album-view .face { background: var(--paper); border-radius: 1% 1.6% 1.6% 1%; box-shadow: inset 0 1px 1px #fffd,inset -1px -1px 2px #4e312a48,0 2px 1px #83655366,1px 5px 4px #3f2f2333,5px 15px 23px -6px #4d321d38,7px 30px 53px -15px #3a281d30; }
+.album-view .board { background: linear-gradient(#71544915,#62483c2c),var(--paper); }
+.album-view .page { inset: 1.4% 1.65% 2% 0; border-radius: 1% 1.15% .8% .3%; background: linear-gradient(91deg,#9a856a57 0%,#76502a24 1%,#9c7e5b0c 4.5%,#fff9 10%,#fff1 19%,#a8865209 96%,#b5834112),#fbf8f1; box-shadow: 0 1px 1px #6446283b,1px 2px #faf5ec,2px 3px #c7bbab,3px 4px #fffbf3,4px 5px #d5c8b7,4.5px 6px #f5eee4,5px 7px 2px #69473952; }
+.album-view .page:after { opacity: .18; }
+.album-view .left { transform: rotateY(-180deg); backface-visibility: hidden; overflow: visible; box-shadow: inset 0 1px 2px #fff9,-12px 0 2px #97796544,-21px 1px 13px #513b2540; background: linear-gradient(#71544915,#62483c2c),var(--paper); border-radius: 1.6% 1% 1% 1.6%; }
+.album-view .left .page { transform: scaleX(-1); inset: 1.4% 0 2% 1.65%; }
+.album-view .left .page:before { content:""; position: absolute; inset: 0; background: linear-gradient(90deg,#53371454,#7555371c 30%,#9876561f 80%,#9c7b5412); border-radius: inherit; }
+.album-view .lid, .album-view .turn { transform-origin: 0 50%; transform-style: preserve-3d; transition: transform var(--speed) var(--ease); }
+.album-view .lid { transform: translateZ(1px); }
+.album-view.flat .lid { transform: translateZ(1px) rotateY(var(--angle)); }
+.album-view .face { backface-visibility: hidden; }
+.album-view .front { position: absolute; inset: 0; margin: 0; aspect-ratio: auto; width: 100%; height: 100%; box-shadow: inset 1px 1px #fff6,0 1px 2px #845e4144; }
+.album-view .front:after { opacity: .27; }
+.album-view .front .cover-art { transform: scale(1.1); }
+.album-view .front:before { z-index: 1; }
+.album-view .lid .front { overflow: hidden; }
+.album-view .cast { background: linear-gradient(90deg,#432f1f82,#38241526); opacity: .53; transition: opacity var(--speed) var(--ease),transform var(--speed) var(--ease); transform-origin: left; }
+.album-view.flat .cast { opacity: .42; transform: scaleX(.14); background: linear-gradient(to right,#6148306b,#50321b20 42%,transparent); }
+.album-view .shot { container-type: size; position: absolute; inset: 4.6% 4.7% 4.6% 6.3%; display: grid; place-items: center; pointer-events: auto; cursor: pointer; }
+.album-view .print { position: relative; background: #fffefa; box-shadow: 0 0 .8px #3d291975,.6px 2px 4px #34210e2b; isolation: isolate; }
+.album-view .print img { max-height: none; max-width: none; display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.album-view .corner { position: absolute; width: clamp(9px,1.74vw,31px); aspect-ratio: 1; top: -.5%; left: -.66%; background: linear-gradient(135deg,#d2c7b3,#f4efdf 43%,#cfc1a7 49%,transparent 50%); filter: drop-shadow(.5px 1px 1px #402d1a29); }
+.album-view .corner:nth-of-type(2) { inset: -.5% -.66% auto auto; transform: scaleX(-1); }
+.album-view .corner:nth-of-type(3) { inset: auto auto -.5% -.66%; transform: scaleY(-1); }
+.album-view .corner:nth-of-type(4) { inset: auto -.66% -.5% auto; transform: scale(-1); }
+.album-view .turn { z-index: 4; transform: translateZ(3px); transition: none; pointer-events: none; }
+.album-view .side { backface-visibility: hidden; }
+.album-view .side .page { box-shadow: 0 3px 7px #402f1b39; }
+.album-view .verso { transform: rotateY(180deg); }
+.album-view .verso .page { inset: 1.4% 0 2% 1.65%; transform: scaleX(-1); }
+.album-view .turn .shot { pointer-events: none; }
+.album-view .side:after { content:""; position: absolute; inset: 1.4% 1.65% 2% 0; background: linear-gradient(to right,transparent,#66453148); opacity: var(--fold,0); }
+@media(max-aspect-ratio:1/1) { dialog.album-view { --leaf: 76vw; --tall: min(88vw,67svh); --axis: 57.3%; }
+.album-view .title { bottom: calc(50% + var(--tall) * .5 + 7svh); font-size: clamp(21px,6vw,30px); }
+.album-view .close { top: 1%; right: 1%; }
+.album-view .page { box-shadow: 1px 1px #e3d9cc,2px 2px #fffaf1,2px 3px 2px #512d0b40; }
+.album-view .stage { top: 50%; }}
+@media(prefers-reduced-motion:reduce) { .album-view * { transition: none!important; }}
+
+.album-view .left .page { inset: 1.4% 0 2% 4%; box-shadow: 3px 0 #c6bba7,7px 1px #f2ebdf,10px 2px #bcb09c,14px 2px #f8f5eb,16px 3px #c1b198,20px 4px #ede4d8,25px 3px 5px #46342538; }
+.album-view .left .page:after { opacity: .38; }
+.album-view .stage:before { content:""; position: absolute; pointer-events: none; inset: 1% 96% 1% -19%; background: linear-gradient(100deg,transparent,#59463770); clip-path: polygon(0 2%,100% 0,100% 100%,10% 95%); opacity: 0; transition: opacity .54s; }
+.album-view.flat .stage:before { opacity: .54; transition-delay: .52s; }
+.album-view .lid .front .cover-art { transform: scale(.88); }
+@media(max-aspect-ratio:1/1) { .album-view .lid .front .cover-art { transform: scale(1.1); }}
+@media(max-height:530px) { dialog.album-view { --tall: 70svh; }
+.album-view .title { font-size: 22px; }
+.album-view nav { top: 92%; }
+.album-view .close { top: 0; }}
+
+
+/* Hide the lower print until the moving sheet is edge-on. The same
+   timeline plays backwards when returning to the previous photo. */
+.album-view .turn { animation: album-turn .8s both; }
+.album-view .reveal { animation: album-reveal .8s both; }
+@keyframes album-turn {
+  0% { transform: translateZ(3px) rotateY(0); animation-timing-function: cubic-bezier(.37,.04,.21,1); }
+  60% { transform: translateZ(3px) rotateY(-88deg) skewY(-.6deg); animation-timing-function: ease-out; }
+  100% { transform: translateZ(3px) rotateY(var(--angle)); }
+}
+@keyframes album-reveal {
+  0%, 59.99% { visibility: hidden; }
+  60%, 100% { visibility: visible; }
+}

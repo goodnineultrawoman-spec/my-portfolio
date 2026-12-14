@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 import layout from '@/data/homepage-layout.json';
 import { HomeFacilityArtwork } from '@/components/home-facility-artwork';
 import { HomeScrollOpening } from '@/components/home-scroll-opening';
+import { CarouselWalk } from '@/components/carousel-walk';
 import { usePhoneLayout } from '@/hooks/use-phone-layout';
 
 type Facility = {
@@ -33,6 +34,10 @@ const facilities: Facility[] = [
 ];
 
 const facilityBySource = Object.fromEntries(facilities.map(facility => [facility.source, facility])) as Record<string, Facility>;
+const walkEntry: Record<string, string> = {
+  carousel: 'walk-education', coaster: 'walk-baidu', ferris: 'walk-work',
+  snack: 'walk-interests', contact: 'walk-contact',
+};
 const facilityHref: Record<string, string> = {
   carousel: '/carousel', coaster: '/experience', ferris: '/ferris-wheel', snack: '/interests', contact: '/contact',
 };
@@ -126,6 +131,15 @@ export function HomeMap() {
 
   function approach(event: MouseEvent<HTMLAnchorElement>, id: string) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (walkEntry[id]) {
+      const page = document.getElementById(walkEntry[id]);
+      if (page) {
+        event.preventDefault();
+        page.querySelector('.walk-scroll')?.scrollTo({ top: 0 });
+        page.scrollIntoView({ behavior: 'instant' });
+        return;
+      }
+    }
     if (!window.matchMedia('(min-width: 701px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     event.preventDefault();
     if (approachingRef.current) return;
@@ -136,6 +150,8 @@ export function HomeMap() {
   }
 
   const interaction = (id: string) => ({
+    // A normal click stays on the map and scrolls to the selected chapter.
+    prefetch: false,
     onMouseEnter: () => setActiveFacility(id),
     onMouseLeave: () => setActiveFacility(current => current === id ? null : current),
     onFocus: () => setActiveFacility(id),
@@ -143,7 +159,8 @@ export function HomeMap() {
     onClick: (event: MouseEvent<HTMLAnchorElement>) => approach(event, id),
   });
 
-  return <main className={`map-home${living ? ' is-living' : ''}${phoneArtReady ? ' is-mobile-art-ready' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase}`}>
+  return <>
+  <main className={`map-home${living ? ' is-living' : ''}${phoneArtReady ? ' is-mobile-art-ready' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase}`}>
     <header className="map-home-header">
       <img className="map-home-portrait" src="/assets/homepage/portrait-flowers.webp" alt="" aria-hidden="true" draggable={false}/>
       <h1><span className="map-home-name-desktop"><span className="map-home-name-english">Violeta Hao</span><span className="map-home-name-chinese">郝天娇</span></span><span className="map-home-name-mobile">Tianjiao Hao</span></h1>
@@ -247,5 +264,7 @@ export function HomeMap() {
       </nav>
     </div>
     {introPhase !== 'ready' && <HomeScrollOpening mapRef={mapScrollRef} onStart={startOpening} onFinish={finishOpening}/>}
-  </main>;
+  </main>
+  {introPhase === 'ready' && <CarouselWalk mapRef={mapScrollRef}/>}
+  </>;
 }

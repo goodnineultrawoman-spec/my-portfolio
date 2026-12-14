@@ -19,5 +19,6 @@ export function CarouselArtwork({
       </div>
     </div>)}
     <img className="carousel-canopy" src="/assets/carousel-detail/carousel-canopy-clean.png" alt="" aria-hidden="true" draggable={false}/>
+    <span className="carousel-pennant" aria-hidden="true"/>
   </>;
 }

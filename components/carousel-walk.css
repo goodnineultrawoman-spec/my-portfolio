@@ -1,0 +1,202 @@
+/* Only the local home page mounts this sibling after the opening finishes. */
+html:has(.carousel-walk) { scroll-snap-type: y mandatory; scrollbar-width: none; }
+body:has(.carousel-walk)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+}
+.carousel-walk :is(.walk-chapter, .ride-page) {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.map-home:has(+ .carousel-walk) { position: sticky; overflow: clip; }
+.map-home[data-walk-departing] .map-composition { opacity: var(--walk-land); }
+.map-home[data-walk-departing] :is(.map-home-header, .map-notes, .map-connectors, .map-mobile-connectors) {
+  opacity: var(--walk-labels);
+}
+.map-home[data-walk-departing] :is(.map-fold-facility-carousel, .map-facility-carousel) { visibility: hidden; }
+.map-home[data-walk-departing] .map-composition * { animation-play-state: paused; }
+
+.carousel-walk {
+  --paper: #f8f5f1;
+  --spread: min(1130px, 90vw);
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+  overflow-anchor: none;
+}
+.carousel-walk .walk-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+/* The transparent painting has separate left, right and upper-right motifs.
+   Position them independently so the reading column stays clear on narrow screens. */
+.carousel-walk .walk-garden {
+  position: absolute;
+  inset: 0;
+  opacity: var(--garden, 0);
+  pointer-events: none;
+  --margin: calc(50vw - var(--spread) * .465);
+  --approach: calc(1 - var(--garden, 0));
+}
+.carousel-walk .walk-garden > div {
+  position: absolute;
+  background: url('/assets/carousel-detail/garden-edge.png') no-repeat;
+  background-size: 100% 100%;
+}
+.carousel-walk .garden-left {
+  left: 0;
+  bottom: -3%;
+  width: min(100%, 185svh);
+  height: min(106%, 90vw);
+  clip-path: inset(0 49% 0 0);
+  transform: translate3d(calc(-7% * var(--approach)), calc(2% - 4% * var(--drift)), 0);
+}
+.carousel-walk .garden-lamp, .carousel-walk .garden-branch {
+  width: min(96%, 164svh, var(--margin) * 7.4);
+  height: min(100%, 64vw, var(--margin) * 5.9);
+  right: 0;
+}
+.carousel-walk .garden-lamp {
+  bottom: 3%;
+  clip-path: inset(43% 0 0 85%);
+  transform: translate3d(calc(4% * var(--approach)), calc(4% - 6% * var(--drift)), 0);
+}
+.carousel-walk .garden-branch {
+  top: 0;
+  clip-path: inset(0 0 58% 85%);
+  transform: translate3d(calc(5% * var(--approach)), calc(-10% * var(--drift)), 0);
+}
+.carousel-walk .walk-side {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--spread) * .5);
+  width: calc(var(--spread) * .51);
+  transform: translateY(-50%);
+}
+.carousel-walk .walk-art {
+  position: relative;
+  width: min(100%, 74svh);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  visibility: hidden;
+}
+[data-walk-departing] + .carousel-walk .walk-art { visibility: visible; }
+.carousel-walk .walk-hint {
+  position: absolute;
+  left: 5vw;
+  bottom: max(16px, 3svh);
+  color: #8b8278;
+  font-size: 12px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  animation: directory-arrive .65s ease both;
+}
+[data-walk-departing] + .carousel-walk .walk-hint { display: none; }
+.carousel-walk .return-map {
+  position: absolute;
+  top: 22px;
+  left: max(14vw, calc(50% - var(--spread) * .5));
+  color: #777e75;
+  text-shadow: 0 0 4px var(--paper);
+  font-size: 13px;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: var(--arrival, 0);
+  visibility: hidden;
+}
+[data-walk-departing] + .carousel-walk .return-map { visibility: visible; }
+.carousel-walk .walk-side .detail-heading { margin: 0; opacity: var(--arrival, 0); }
+.carousel-walk .detail-heading h2 { margin: 0; font: 400 34px/1.2 var(--english); }
+.carousel-walk .walk-reading {
+  position: relative;
+  width: calc(var(--spread) * .42);
+  margin-left: calc(50% + var(--spread) * .045);
+  opacity: var(--arrival, 0);
+  pointer-events: auto;
+}
+
+.carousel-walk .directory-trigger { margin: 0; font-weight: 400; }
+.carousel-walk .directory-detail { animation: none; }
+.carousel-walk .directory-entry { border-color: #dedbd2; min-width: 0; }
+.carousel-walk .about-place-layout img { height: auto; max-width: 100%; }
+.carousel-walk .about-place:nth-child(1) img { aspect-ratio: 1535 / 2048; }
+.carousel-walk .about-place:nth-child(2) img { aspect-ratio: 1399 / 2048; }
+.carousel-walk .about-place h3 { overflow-wrap: anywhere; }
+/* Move the illustration only. A horse's hit area stays still while it bobs. */
+.carousel-walk .horse-moving { animation: none; }
+.carousel-walk .walk-art .horse-track .horse-moving { translate: none; }
+.carousel-walk .horse-illustration {
+  animation: horse-lift 5.2s linear var(--horse-phase) infinite;
+  transition: translate .55s ease, filter .3s ease;
+}
+.carousel-walk .horse-track:is(.is-active, :focus-within, :has(.horse-hit:hover)) .horse-illustration {
+  translate: 0 calc(var(--arrival) * -1.8%);
+}
+.carousel-walk .about-horse-annotations { opacity: var(--arrival); }
+.carousel-walk .horse-hit { cursor: pointer; }
+.carousel-walk .walk-art[inert] .horse-hit { pointer-events: none; }
+
+@media (max-width: 850px) {
+  .carousel-walk .directory-detail { padding: 20px 0 0; }
+  .carousel-walk .directory-english { font-size: 24px; }
+  .carousel-walk .education-record { grid-template-columns: 42px 1fr; gap: 12px; }
+  .carousel-walk .education-logo { max-width: 100%; }
+  .carousel-walk .about-languages { grid-template-columns: 1fr; gap: 22px; }
+  .carousel-walk .about-language h3 { font: 500 18px/1.4 var(--editorial-mixed); color: var(--type-accent); }
+}
+@media (max-width: 700px) {
+  body:has(.map-home[data-walk-departing]) > .bgm-toggle .bgm-toggle-hint { visibility: hidden; }
+  .carousel-walk { --paper: #f7f4f0; }
+  .carousel-walk .walk-garden {
+    height: 32svh;
+    mask-image: linear-gradient(black 90%, transparent);
+  }
+  .carousel-walk .garden-left {
+    width: min(120%, 80svh);
+    height: 102%;
+    bottom: 0;
+  }
+  .carousel-walk .garden-lamp, .carousel-walk .garden-branch {
+    width: min(138%, 75svh);
+    height: 100%;
+    right: 0;
+  }
+  .carousel-walk .garden-branch { top: 7%; }
+  .carousel-walk .walk-art .horse-hit { min-height: 42px; }
+  .carousel-walk .walk-stage { z-index: 1; }
+  .carousel-walk .walk-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 33svh;
+    opacity: var(--arrival, 0);
+    background: linear-gradient(var(--paper) 92%, transparent);
+  }
+  .carousel-walk .walk-side { width: 100%; left: 0; top: 19.5svh; }
+  .carousel-walk .walk-art { width: min(70vw, 22svh); }
+  .carousel-walk .walk-reading { width: 86%; margin-inline: auto; }
+  .carousel-walk .walk-stage .return-map {
+    left: 5vw;
+    color: var(--type-accent);
+    background: radial-gradient(ellipse, var(--paper) 48%, transparent 72%);
+    padding: 0 12px;
+  }
+  .carousel-walk .about-places .about-place-layout { grid-template-columns: 1fr; }
+  .carousel-walk .about-place-layout img { width: min(65%, 230px); }
+  .carousel-walk .return-map { font-size: 12px; top: 13px; min-height: 44px; }
+  .carousel-walk .walk-hint { left: 3vw; bottom: 7px; font-size: 11px; letter-spacing: 0; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .carousel-walk .walk-stage::before { height: 28svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-walk .walk-garden > div { transform: none; }
+  .carousel-walk .walk-art .horse-illustration { translate: none !important; }
+}

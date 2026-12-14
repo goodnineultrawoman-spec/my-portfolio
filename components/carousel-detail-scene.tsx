@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { carouselChapters, type CarouselChapter } from '@/data/carousel-chapters';
 import { CarouselArtwork } from '@/components/carousel-artwork';
+import { CarouselChapterContent } from '@/components/carousel-chapter-content';
 import { usePhoneLayout } from '@/hooks/use-phone-layout';
 
 type ChapterId = CarouselChapter['id'];
@@ -166,43 +167,7 @@ export function CarouselDetailScene() {
               </span>
             </button>
             <div id={`chapter-panel-${item.id}`} key={activeId === item.id ? `${item.id}-${direction}` : item.id} className={`directory-detail is-entering-${direction}`} hidden={activeId !== item.id}>
-              {item.education && <div className="education-records">
-                {item.education.map(entry => <article className="education-record" key={entry.school}>
-                  <img className="education-logo" src={entry.logo.src} alt={entry.logo.alt} />
-                  <div className="education-record-copy">
-                    <h3 className="type-primary-text">{entry.school}</h3>
-                    <p className="education-degree">{entry.degree}</p>
-                    <p className="education-period">{entry.period}</p>
-                    <p className="education-description">{entry.description}</p>
-                    {entry.highlights && <div className="education-highlights">
-                      <span>Academic Highlights</span>
-                      <ul>{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
-                    </div>}
-                  </div>
-                </article>)}
-              </div>}
-              {item.languages && <div className="about-languages">
-                {item.languages.map(language => <div className="about-language" key={language.name}>
-                  <h3 className="type-primary-text">{language.name}</h3>
-                  <p className="type-meta-text">{language.level}</p>
-                </div>)}
-              </div>}
-              {item.international && <div className="about-places">
-                {item.international.map(place => <article className="about-place" key={place.place}>
-                  <h3 className="type-primary-text">{place.place}</h3>
-                  <p className="about-place-period type-meta-text">{place.period}</p>
-                  <div className="about-place-layout">
-                    <div className="about-place-copy">{place.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-                    <img src={place.image.src} alt={place.image.alt} loading="lazy" />
-                  </div>
-                </article>)}
-              </div>}
-              {item.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-              {item.facts && <div className="about-facts" aria-label="关于我的一些小事实">
-                {item.facts.map(fact => <span className="about-fact" key={fact}>{fact}</span>)}
-              </div>}
-              {item.image && <img className="directory-image" src={item.image.src} alt={item.image.alt} />}
-              {item.externalLink && <a className="directory-link" href={item.externalLink.href} target="_blank" rel="noopener noreferrer">{item.externalLink.label} ↗</a>}
+              <CarouselChapterContent item={item} />
             </div>
           </section>)}
         </aside>

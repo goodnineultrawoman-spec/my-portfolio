@@ -1,0 +1,222 @@
+/* Both scenes stay in the same viewport while the landscape changes. */
+.carousel-walk .walk-stage {
+  --handoff: 0;
+  --pullback: 0;
+  --offset: 25%;
+  --shrink: .55;
+  --recede: min(1, var(--handoff) * 2);
+  --approaching: min(1, (1 - var(--handoff)) * 2);
+}
+.carousel-walk .walk-stage .walk-garden {
+  opacity: calc(var(--garden, 0) * (1 - var(--handoff)));
+}
+.carousel-walk .walk-valley {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/coaster-detail/valley.png') center / 100% 100% no-repeat;
+  filter: saturate(.55);
+  opacity: calc(.84 * var(--handoff) * (1 - var(--after-ride, 0)));
+}
+.carousel-walk .walk-stage .garden-left {
+  translate: calc(-2.4% * var(--handoff)) 0;
+}
+.carousel-walk .walk-stage .garden-lamp {
+  translate: 0 calc(-2% * var(--handoff));
+}
+.carousel-walk .carousel-side {
+  opacity: clamp(0, 2.6 - var(--handoff) * 3.6, 1);
+  translate: calc(-1 * var(--offset) * var(--recede)) calc(7% * var(--pullback));
+  scale: calc(1 - var(--shrink) * var(--recede));
+  transform-origin: 50% 0;
+}
+.carousel-walk .ride-side {
+  opacity: calc(clamp(0, var(--handoff) * 3.6 - 1, 1) * (1 - var(--after-ride, 0)));
+  translate: calc(var(--offset) * var(--approaching)) calc(7% * var(--pullback));
+  scale: calc(1 - var(--shrink) * var(--approaching));
+  transform-origin: 50% 0;
+}
+.carousel-walk .walk-stage .walk-side :is(.detail-heading, .about-horse-annotations, .ride-stops) {
+  opacity: calc(var(--arrival, 0) * clamp(0, 1 - var(--pullback) * 1.6, 1));
+}
+.carousel-walk .walk-stage .ride-side {
+  width: 43.4vw;
+  left: 7.65vw;
+  top: 50%;
+  height: 100%;
+  pointer-events: none;
+}
+.carousel-walk .ride-side .ride-track {
+  position: absolute;
+  display: block;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100%, 80svh);
+  overflow: visible;
+  filter: saturate(.82);
+}
+.ride-reading {
+  position: relative;
+  left: calc(4.625vw - var(--spread) * .045);
+  width: min(38vw, 590px);
+  color: #55635b;
+  --rust: #a15f43;
+  --rule: rgb(152 134 109 / .31);
+}
+.ride-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding-block: clamp(55px, 11.8svh, 16vw) clamp(34px, 10svh, 14vw);
+}
+.ride-company {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px 14px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(8px, 1.3svh, 16px);
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(12px, .94vw, 16px);
+  color: var(--type-heading);
+}
+.ride-company h2 {
+  font: 400 clamp(24px, 2vw, 35px)/1.12 var(--editorial-mixed);
+  color: #52665e;
+  margin: 0;
+}
+.ride-copy h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .65em;
+  margin: clamp(14px, 3svh, 34px) 0 clamp(12px, 1.8svh, 22px);
+  font: 500 clamp(20px, 1.82vw, 32px)/1.35 var(--serif);
+}
+.ride-copy h3 i, .ride-pagination i {
+  font: italic 400 1.24em/1.2 var(--english);
+  color: var(--rust);
+}
+.ride-copy p {
+  margin: 0 0 .65em;
+  font-size: clamp(14px, min(1.1vw, 1.9svh), 19px);
+  line-height: 1.86;
+  text-align: justify;
+}
+.ride-copy strong { color: var(--rust); font-weight: 500; }
+.ride-figures {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-block: clamp(12px, 2.3svh, 28px);
+  mix-blend-mode: multiply;
+}
+.ride-figures img {
+  display: block;
+  width: 93%;
+  height: auto;
+  max-height: 29svh;
+  object-fit: contain;
+  filter: saturate(.62);
+}
+.ride-links { display: flex; gap: 8px 26px; flex-wrap: wrap; margin: 4svh 0; }
+.ride-links a { color: var(--rust); text-decoration: underline; text-underline-offset: 5px; }
+.ride-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  width: 89%;
+  margin-top: auto;
+  font-size: clamp(12px, .96vw, 16px);
+}
+.ride-pagination i { color: var(--type-heading); white-space: nowrap; }
+.ride-pagination nav { display: flex; }
+.ride-pagination button { cursor: pointer; color: inherit; height: 44px; }
+.ride-pagination nav button { width: 29px; padding: 0 2px; }
+.ride-pagination nav button::before { content: ''; display: block; height: 2px; background: #c9c5b9; }
+.ride-pagination nav button:is([aria-current], :hover, :focus-visible)::before { background: var(--rust); }
+.ride-pagination .ride-forward { margin-left: auto; letter-spacing: .07em; }
+.ride-forward:hover { color: var(--rust); }
+@media (min-width: 1440px) {
+  .ride-reading { width: min(34.625vw, 680px); }
+}
+@media (min-width: 1051px) and (max-width: 1439px) {
+  .ride-pagination { width: 79%; }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .ride-reading { width: 40vw; }
+  .ride-pagination { width: 83%; gap: 6px; }
+  .ride-pagination nav button { width: 22px; }
+  .carousel-walk .walk-valley { mask-image: linear-gradient(100deg, black 75%, transparent 87%); }
+}
+@media (min-width: 701px) and (max-height: 810px) {
+  .ride-page { padding-block: 9svh 9svh; }
+  .ride-copy h3 { margin-block: 2svh 1.5svh; }
+  .ride-copy p { line-height: 1.7; }
+  .ride-figures { margin-block: 1.45svh; }
+  .ride-figures img { max-height: 31svh; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .carousel-walk .walk-stage .ride-side .ride-track { width: 24svh; }
+  .carousel-walk .walk-stage .ride-side { top: 14svh; height: 28svh; }
+  .carousel-walk .walk-stage .walk-valley { height: 28svh; }
+  .carousel-walk .walk-stage .walk-garden { height: 28svh; }
+  .carousel-walk .walk-stage .carousel-side { top: 18svh; }
+  .carousel-walk .walk-stage .walk-art { width: min(70vw, 18svh); }
+  .ride-reading .ride-page { padding: 29svh 0 1svh; }
+  .ride-page .ride-copy h3 { margin: 7px 0; }
+  .ride-page .ride-copy p { font-size: 13px; line-height: 1.5; }
+  .ride-page .ride-figures img { max-height: 15svh; }
+}
+@media (max-width: 700px) {
+  .carousel-walk .walk-stage { --offset: 19%; --shrink: .47; }
+  .carousel-walk .walk-valley {
+    height: 32svh;
+    background-size: 158% 100%;
+    background-position: 17% center;
+    mask-image: linear-gradient(black 84%, transparent);
+  }
+  .carousel-walk .walk-stage .ride-side { width: 100%; left: 0; height: 32svh; top: 16svh; }
+  .carousel-walk .ride-side .ride-track { top: 62%; width: min(68vw, 28svh); }
+  .ride-reading { width: 100%; left: 0; }
+  .ride-page { padding: 33svh 0 3svh; }
+  .ride-company { display: grid; gap: 3px; font-size: 12px; }
+  .ride-company h2 { font-size: 22px; }
+  .ride-copy h3 { margin-block: 1.7svh 1.2svh; font-size: 19px; }
+  .ride-copy p { font-size: 14px; line-height: 1.65; }
+  .ride-figures { margin: 1.3svh 0; }
+  .ride-figures img { max-height: 20svh; }
+  .ride-pagination { width: 100%; gap: 7px; }
+  .ride-pagination nav button { width: 26px; }
+  .ride-pagination .ride-forward { font-size: 12px; letter-spacing: 0; }
+}
+/* Use the illustrations' own transparent margins between the two rows. */
+#walk-baidu-04 .ride-figures {
+  margin-block: 0;
+  gap: 0;
+}
+#walk-baidu-04 .ride-figures img + img { margin-top: max(-3svh, -5%); }
+@media (min-width: 701px) {
+  #walk-baidu-04 { padding-block: 9svh 9svh; }
+  #walk-baidu-04 .ride-copy { position: relative; }
+  #walk-baidu-04 .ride-copy::before {
+    content: '';
+    position: absolute;
+    inset: 65% 0 0 68%;
+    background: var(--paper);
+    box-shadow: 0 0 32px 14px var(--paper);
+  }
+}
+@media (min-width: 701px) and (min-aspect-ratio: 5/4) {
+  #walk-baidu-04 { padding-block: 5svh 1svh; }
+  #walk-baidu-04 h3 { margin-block: 1svh; }
+  #walk-baidu-04 p { line-height: 1.6; margin-bottom: .4em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-walk .walk-stage :is(.walk-side, .walk-garden, .garden-left, .garden-lamp) {
+    translate: none;
+    scale: none;
+  }
+}

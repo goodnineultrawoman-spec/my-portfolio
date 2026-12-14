@@ -622,6 +622,57 @@
 .carousel-front-poles { z-index: 1; }
 .carousel-canopy { z-index: 6; }
 
+@media (prefers-reduced-motion: no-preference) {
+  /* Match the square artwork inside the taller map marker. */
+  .home-carousel-art :is(.carousel-static, .carousel-canopy, .carousel-pennant) {
+    height: auto;
+    aspect-ratio: 1;
+    margin: auto;
+  }
+  /* Both paintings include the flag. Keep the finial and pole fixed. */
+  .carousel-static, .carousel-canopy {
+    clip-path: polygon(0 0, 52% 0, 52% 5.15%, 50.8% 5.15%, 50.48% 7.5%,
+      50.48% 8.5%, 51% 9.7%, 60% 9.7%, 60% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .carousel-pennant, .carousel-pennant::before, .carousel-pennant::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+  .carousel-pennant {
+    z-index: 7;
+    transform-origin: 50.62% 7%;
+    animation: pennant-breeze 3.8s ease-in-out infinite;
+  }
+  .carousel-pennant::before, .carousel-pennant::after {
+    content: '';
+    background: url('/assets/carousel-detail/carousel-canopy-clean.png') center / contain no-repeat;
+  }
+  .carousel-pennant::before {
+    clip-path: polygon(50.72% 5.15%, 55% 5.15%, 55% 9.7%, 51% 9.7%, 50.4% 8.5%, 50.4% 7.5%);
+  }
+  .carousel-pennant::after {
+    clip-path: inset(5.15% 40% 90.3% 54.8%);
+    transform-origin: 54.9% 8%;
+    animation: pennant-tip 3.8s ease-in-out infinite;
+    animation-play-state: inherit;
+  }
+  .walk-stage:not([data-scene="garden"]) .carousel-pennant { animation-play-state: paused; }
+}
+@keyframes pennant-breeze {
+  0%, 100% { transform: skewY(3deg) scaleX(.98); }
+  44% { transform: skewY(-8deg) scaleX(1.04); }
+  72% { transform: skewY(-2deg); }
+}
+@keyframes pennant-tip {
+  0%, 100% { transform: skewY(4deg) scaleX(.98); }
+  14% { transform: skewY(8deg) scaleX(.95); }
+  54% { transform: skewY(-10deg) scaleX(1.03); }
+  76% { transform: skewY(3deg); }
+  88% { transform: skewY(-2deg); }
+}
+
 .horse-track {
   position: absolute;
   inset: 0;

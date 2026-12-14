@@ -27,7 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN">
+    // The home opening sets its clip class on <html> before hydration to prevent a map flash.
+    <html lang="zh-CN" suppressHydrationWarning={process.env.NODE_ENV === 'development'}>
       <head>
         <link rel="stylesheet" href="/fonts/xiaohe.css" />
         <link rel="stylesheet" href="/fonts/cormorant.css" />

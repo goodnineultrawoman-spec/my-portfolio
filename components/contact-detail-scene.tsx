@@ -47,12 +47,11 @@ export function ContactDetailScene() {
     <header className="detail-heading">
       <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english">CONTACT</h1>
       <p className="detail-heading-chinese">联系我</p>
-      <p className="detail-heading-guide">点点电话和邮筒，来联系我 →</p>
     </header>
     <section className="detail-stage" aria-label="联系亭与联系方式">
       <div className="detail-composition contact-composition">
-        <div className="contact-art" aria-label="手绘联系亭，电话和邮筒可以点击">
-          <img src="/assets/illustrations/contact-pavilion.png" alt="水彩联系亭，左侧有电话，右侧有邮筒" draggable={false}/>
+        <div className="contact-art">
+          <img src="/assets/illustrations/contact-pavilion.png" alt="水彩联系亭" draggable={false}/>
           {contactHotspots.map(hotspot => <a
             key={hotspot.id}
             href={hotspot.href}

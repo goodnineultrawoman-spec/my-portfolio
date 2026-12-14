@@ -1,0 +1,166 @@
+/* Painted details are decorative and never cover the navigation hit targets. */
+.valley-life,.lake-life,.air-traces,.lantern-gleam {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.carousel-walk .walk-garden > .air-traces { background: none; }
+.air-traces { overflow: hidden; }
+.air-traces i {
+  position: absolute;
+  top: 8%; width: clamp(5px,.68vw,12px); aspect-ratio: 1.85;
+  border-radius: 90% 10% 88% 12%;
+  background: linear-gradient(155deg,#9c995c,#dec486 54%,#b59356 57%,#ddcfa1);
+  opacity: 0;
+}
+.air-traces i:nth-child(even) { width: clamp(4px,.47vw,8px); }
+.petals i { background: linear-gradient(140deg,#c498aa,#c9acdb 65%,#976493); border-radius: 80% 30% 55%; }
+.lantern-gleam {
+  left: 1.2%; top: 8.2%; width: 16%; height: 31%;
+  background: radial-gradient(ellipse,#fffadc 0%,#ffd2788c 17%,#ffb34b28 43%,transparent 68%);
+  opacity: .55;
+}
+.swan-ring { stroke: #fffff5; fill: none; stroke-width: 1.25; transform-origin: 0 1px; }
+.swan-turn { opacity: 0; }
+.ride-track .ride-car { opacity: var(--cars,1); }
+.park-snack .interests-balloons-placement { transform: translate(-3.71%,8.41%) scale(.46); }
+.park-snack .interests-object-balloon { left: 1%; top: 10%; width: 36%; height: 39%; }
+@media (max-width:700px) {
+  .valley-life { width: 158%; left: -9.86%; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .walk-stage[data-scene="garden"] .garden-branch {
+    transform-origin: 100% 15%; animation: branch-in-breeze 7s ease-in-out infinite alternate;
+  }
+  .walk-stage[data-scene="garden"] .garden-lamp::after {
+    content: ''; position: absolute; top: 49%; right: -1%; width: 10%; height: 15%;
+    background: radial-gradient(ellipse,#ffcf7c66,transparent 65%);
+    animation: lamp-breathe 4s ease-in-out infinite alternate;
+  }
+  .walk-stage[data-scene="garden"] .air-traces i,
+  .walk-landscape[data-visible] .air-traces i {
+    animation-name: falling-leaf;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  .walk-landscape[data-visible] .lantern-gleam { animation: lamp-breathe 3.7s ease-in-out infinite alternate; }
+  .walk-stage[data-scene="valley"] .windsock {
+    transform-origin: 132px 271px;
+    animation: valley-breeze 3.6s ease-in-out infinite;
+  }
+  .walk-stage[data-scene="valley"] .sky-flock { animation: valley-flight 19s linear -5s infinite; }
+  .walk-stage[data-scene="valley"] .flying-bird { animation: bird-glide 4.4s ease-in-out infinite; }
+  .walk-stage[data-scene="valley"] .flying-bird path[class] {
+    transform-origin: 3px 0;
+    animation: wing-beat 2.3s ease-in-out infinite;
+  }
+  .walk-stage[data-scene="valley"] .flying-bird .far-wing { animation-delay: -.06s; opacity: .8; }
+  /* Individual rotate adds to the scroll-driven transform without resetting it. */
+  .walk-stage .park-wheel :is(.ferris-rotor, .ferris-cabin-counterturn) {
+    animation: wheel-cruise 52s linear infinite paused;
+  }
+  .walk-stage .park-wheel .ferris-rotor { animation-direction: reverse; }
+  .walk-stage[data-scene="lake"] .park-wheel :is(.ferris-rotor, .ferris-cabin-counterturn) {
+    animation-play-state: running;
+  }
+  .walk-stage[data-scene="lake"] .park-wheel .ferris-cabin-counterturn img {
+    transform-origin: 50% 26.19%;
+    animation: cabin-drift 3.6s ease-in-out infinite alternate;
+  }
+  .walk-stage[data-scene="lake"] .ferris-cabin-position:nth-child(odd) img { animation-delay: -2s; }
+  .walk-landscape[data-visible] .far-swan { --lap: 23s; --phase: -3s; --reach: 68px; }
+  .walk-landscape[data-visible] .near-swan { --lap: 29s; --phase: -6s; --reach: 111px; }
+  .walk-landscape[data-visible] .swan-drift { animation: swim var(--lap) ease-in-out var(--phase) infinite; }
+  .walk-landscape[data-visible] .swan-facing { animation: turn-around var(--lap) ease-in-out var(--phase) infinite; }
+  .walk-landscape[data-visible] .swan-turn { animation: front-view var(--lap) ease-in-out var(--phase) infinite; }
+  .walk-landscape[data-visible] .swan-bob { animation: water-bob 3.4s ease-in-out var(--phase) infinite alternate; }
+  .walk-landscape[data-visible] .swan-ring { animation: ripple 3.8s ease-out infinite; }
+  .walk-landscape[data-visible] .swan-ring.echo { animation-delay: -1.9s; }
+  .walk-stage[data-scene="lake"] .lake::before {
+    transform-origin: 6% 0;
+    animation: branch-in-breeze 5.5s ease-in-out infinite alternate;
+  }
+  .park-snack .interests-balloons-layer { animation-duration: 2.3s; --wind-start: -5deg; --wind-end: 4deg; }
+  .park-snack .interests-flag-layer { animation-duration: 1.3s; }
+  .park-snack[inert] :is(.interests-balloons-layer,.interests-flag-layer),
+  .walk-stage:not([data-scene="garden"]) .carousel-side .horse-illustration { animation-play-state: paused; }
+  .walk-stage[data-scene="evening"] .park-contact a:not(:hover,:focus-visible) { animation: lamp-breathe 3.1s ease-in-out infinite alternate; }
+  .walk-stage[data-scene="evening"] .park-contact .pavilion-mailbox { animation-delay: -2s; }
+  .walk-stage[data-scene="evening"] .park-contact > img {
+    clip-path: polygon(0 0,53% 0,53% 16.9%,76% 16.9%,76% 0,100% 0,100% 100%,0 100%);
+  }
+  .walk-stage[data-scene="evening"] .park-contact::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('/assets/illustrations/contact-pavilion.png') center / contain no-repeat;
+    clip-path: inset(0 24% 83.1% 53%);
+    transform-origin: 53% 10.5%;
+    animation: pavilion-wind 2.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes pavilion-wind {
+  from { transform: skewY(-3deg) scaleX(.98); }
+  to { transform: skewY(4deg) scaleX(1.02); }
+}
+@keyframes lamp-breathe {
+  from { opacity: .35; scale: .91; } to { opacity: .88; scale: 1.13; }
+}
+@keyframes falling-leaf {
+  0% { transform: translate(0,0) rotate(-25deg); opacity: 0; }
+  11% { opacity: .78; }
+  29% { transform: translate(3vw,16svh) rotate(120deg); }
+  48% { transform: translate(1vw,34svh) rotate(200deg); opacity: .6; }
+  68% { transform: translate(6vw,52svh) rotate(428deg); }
+  83% { opacity: .36; }
+  96%,100% { transform: translate(4vw,72svh) rotate(540deg); opacity: 0; }
+}
+@keyframes branch-in-breeze { from { rotate: -.7deg; } to { rotate: 1.1deg; } }
+@keyframes valley-breeze {
+  0%,100% { transform: rotate(2deg); }
+  27% { transform: rotate(-5deg) scaleX(1.02); }
+  52% { transform: rotate(-2deg); }
+  74% { transform: rotate(-7deg) scaleX(1.025); }
+}
+@keyframes valley-flight {
+  0% { transform: translate(-132px,30px); opacity: 0; }
+  13%,76% { opacity: .92; }
+  43% { transform: translate(15px,-24px); }
+  82% { transform: translate(57px,-132px); }
+  100% { transform: translate(142px,-228px); opacity: 0; }
+}
+@keyframes bird-glide {
+  0%,100% { transform: translateY(-4px) rotate(4deg); }
+  50% { transform: translateY(6px) rotate(-9deg); }
+}
+@keyframes wing-beat {
+  0%,20%,41%,100% { transform: scaleY(.87); }
+  10%,31% { transform: scaleY(-.62); }
+  75% { transform: scaleY(.53); }
+}
+@keyframes wheel-cruise { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes cabin-drift { from { rotate: -2deg; } to { rotate: 2deg; } }
+@keyframes swim {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(var(--reach), 4px); }
+}
+@keyframes turn-around {
+  0%,47%,100% { transform: scaleX(1); opacity: 1; }
+  48.3% { transform: scaleX(.73); opacity: 0; }
+  48.7% { transform: scaleX(-.73); opacity: 0; }
+  50%,97% { transform: scaleX(-1); opacity: 1; }
+  98.3% { transform: scaleX(-.73); opacity: 0; }
+  98.7% { transform: scaleX(.73); opacity: 0; }
+}
+@keyframes front-view {
+  0%,47%,50%,97%,100% { opacity: 0; }
+  48.3%,48.7%,98.3%,98.7% { opacity: 1; }
+}
+@keyframes water-bob {
+  from { transform: translateY(-.85px) rotate(-1.2deg); }
+  to { transform: translateY(.9px) rotate(.85deg); }
+}
+@keyframes ripple {
+  from { opacity: .88; transform: scale(.6,.4); }
+  to { opacity: 0; transform: scale(1.55,1.42); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lake-life,.valley-life { display: none; }
+}

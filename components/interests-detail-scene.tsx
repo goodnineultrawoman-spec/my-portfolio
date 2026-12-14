@@ -1,19 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { snackInterests } from '@/data/snack-interests';
-import { concertPhotos, exhibitionPhotos, newThingsActivities, theaterPhotos, travelPhotos } from '@/data/interests-media';
+import { interestAlbums } from './album-photos';
+import { PhotoAlbum } from './photo-album';
 import { SnackStallArtwork } from '@/components/snack-stall-artwork';
 
-type InterestPhoto = (typeof travelPhotos)[number];
 type Direction = 'next' | 'previous';
 const pageTransitionMs = 300;
-
-// Each photo keeps its native ratio while the wall constrains its display height.
-function photoRatioStyle(photo: InterestPhoto): CSSProperties {
-  return { '--photo-ratio': photo.width / photo.height } as CSSProperties;
-}
 
 function TravelMap() {
   return <div className="interests-travel-map" onClick={event => event.stopPropagation()}>
@@ -25,82 +20,7 @@ function TravelMap() {
   </div>;
 }
 
-function PhotoField({
-  kind,
-  onOpen,
-}: {
-  kind: 'travel' | 'exhibitions';
-  onOpen: (photo: InterestPhoto, trigger: HTMLButtonElement) => void;
-}) {
-  const photos = kind === 'travel' ? travelPhotos : exhibitionPhotos;
-  return <div className={`interests-photo-field interests-photo-field-${kind}`} aria-label={kind === 'travel' ? '旅行照片' : '看展照片'} onClick={event => event.stopPropagation()}>
-    {photos.map((photo, index) => <button
-      key={photo.src}
-      type="button"
-      className={`interests-photo interests-taped-photo interests-photo-${index + 1}`}
-      style={photoRatioStyle(photo)}
-      aria-label={`放大${photo.alt}`}
-      onClick={event => onOpen(photo, event.currentTarget)}
-    ><img src={photo.previewSrc} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable={false}/></button>)}
-  </div>;
-}
-
-function TheaterWall({ onOpen }: { onOpen: (photo: InterestPhoto, trigger: HTMLButtonElement) => void }) {
-  return <div className="interests-theater-wall" aria-label="看过的剧目照片" onClick={event => event.stopPropagation()}>
-    {theaterPhotos.map(photo => <figure
-      key={photo.src}
-      className={`interests-theater-item interests-theater-item-${photo.id}`}
-    >
-      <button type="button" className="interests-theater-photo interests-taped-photo" style={photoRatioStyle(photo)} aria-label={`放大${photo.alt}`} onClick={event => onOpen(photo, event.currentTarget)}>
-        <img src={photo.previewSrc} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable={false}/>
-      </button>
-      <figcaption className="interests-theater-caption type-meta-text"><span className={photo.foreign ? 'is-foreign' : undefined}>{photo.title}</span> / {photo.place}</figcaption>
-    </figure>)}
-  </div>;
-}
-
-function ConcertWall({ onOpen }: { onOpen: (photo: InterestPhoto, trigger: HTMLButtonElement) => void }) {
-  return <div className="interests-photo-field-concerts" aria-label="演唱会照片" onClick={event => event.stopPropagation()}>
-    {concertPhotos.map(photo => <button
-      key={photo.src}
-      type="button"
-      className="interests-photo interests-taped-photo"
-      style={photoRatioStyle(photo)}
-      aria-label="放大演唱会照片"
-      onClick={event => onOpen(photo, event.currentTarget)}
-    ><img src={photo.previewSrc} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" draggable={false}/></button>)}
-  </div>;
-}
-
-function NewThingsWall({ onOpen }: { onOpen: (photo: InterestPhoto, trigger: HTMLButtonElement) => void }) {
-  return <div className="interests-new-things-wall" aria-label="尝试新鲜事的照片" onClick={event => event.stopPropagation()}>
-    {newThingsActivities.map(activity => <figure key={activity.id} className={`interests-new-things-group interests-new-things-group-${activity.id}`}>
-      {activity.photos.map((photo, index) => <button key={photo.src} type="button" className={`interests-new-things-frame interests-new-things-frame-${activity.id}-${index} interests-taped-photo`} style={photoRatioStyle(photo)} aria-label={`放大${activity.label}照片`} onClick={event => onOpen(photo, event.currentTarget)}>
-        <img
-          className="interests-new-things-photo"
-          src={photo.previewSrc}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
-      </button>)}
-      <figcaption className="interests-new-things-label type-meta-text">{activity.label}</figcaption>
-    </figure>)}
-  </div>;
-}
-
-function InterestPage({
-  index,
-  motion,
-  onPhotoOpen,
-}: {
-  index: number;
-  motion: string;
-  onPhotoOpen: (photo: InterestPhoto, trigger: HTMLButtonElement) => void;
-}) {
+function InterestPage({ index, motion }: { index: number; motion: string }) {
   const interest = snackInterests[index];
   const pageEnglishTitle = interest.englishTitle;
   const isLeaving = motion.startsWith('is-leaving');
@@ -115,14 +35,10 @@ function InterestPage({
       <h2 className="interests-page-title type-section-title">{pageEnglishTitle}</h2>
       <p className="interests-page-subtitle type-primary-text">{interest.chineseTitle}</p>
     </header>
-    {index === 0 && <div className="interests-travel-content">
+    {index === 0 ? <div className="interests-travel-content">
       <TravelMap/>
-      <PhotoField kind="travel" onOpen={onPhotoOpen}/>
-    </div>}
-    {index === 1 && <PhotoField kind="exhibitions" onOpen={onPhotoOpen}/>}
-    {index === 2 && <ConcertWall onOpen={onPhotoOpen}/>}
-    {index === 3 && <TheaterWall onOpen={onPhotoOpen}/>}
-    {index === 4 && <NewThingsWall onOpen={onPhotoOpen}/>}
+      <PhotoAlbum id="travel" />
+    </div> : <PhotoAlbum id={interestAlbums[index]} />}
     {interest.personalText && <p className="interests-page-personal type-body-text" onClick={event => event.stopPropagation()}>{interest.personalText}</p>}
   </article>;
 }
@@ -132,11 +48,8 @@ export function InterestsDetailScene() {
   const [leavingInterestIndex, setLeavingInterestIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<Direction>('next');
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
-  const [lightboxPhoto, setLightboxPhoto] = useState<InterestPhoto | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const lastPhotoRef = useRef<HTMLButtonElement | null>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
   const focusBackdropRef = useRef<HTMLElement>(null);
   const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const transitionLockedRef = useRef(false);
@@ -148,16 +61,8 @@ export function InterestsDetailScene() {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previousOverflow; };
   }, [activeInterestIndex]);
-  useEffect(() => {
-    if (lightboxPhoto) requestAnimationFrame(() => lightboxRef.current?.focus({ preventScroll: true }));
-  }, [lightboxPhoto]);
   useEffect(() => () => {
     if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-  }, []);
-
-  const closeLightbox = useCallback(() => {
-    setLightboxPhoto(null);
-    requestAnimationFrame(() => lastPhotoRef.current?.focus({ preventScroll: true }));
   }, []);
 
   const closeInterest = useCallback(() => {
@@ -169,7 +74,7 @@ export function InterestsDetailScene() {
   }, []);
 
   const navigate = useCallback((step: -1 | 1) => {
-    if (activeInterestIndex === null || lightboxPhoto || transitionLockedRef.current) return;
+    if (activeInterestIndex === null || transitionLockedRef.current) return;
     const next = activeInterestIndex + step;
     if (next < 0 || next >= snackInterests.length) return;
     transitionLockedRef.current = true;
@@ -182,42 +87,31 @@ export function InterestsDetailScene() {
       setLeavingInterestIndex(null);
       transitionLockedRef.current = false;
     }, pageTransitionMs);
-  }, [activeInterestIndex, lightboxPhoto]);
+  }, [activeInterestIndex]);
 
   useEffect(() => {
     if (activeInterestIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        if (lightboxPhoto) closeLightbox();
-        else closeInterest();
-      } else if (!lightboxPhoto && event.key === 'ArrowLeft') {
+        closeInterest();
+      } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
         navigate(-1);
-      } else if (!lightboxPhoto && event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight') {
         event.preventDefault();
         navigate(1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeInterestIndex, lightboxPhoto, closeLightbox, closeInterest, navigate]);
+  }, [activeInterestIndex, closeInterest, navigate]);
 
   function openInterest(index: number, trigger: HTMLButtonElement) {
     lastTriggerRef.current = trigger;
-    setLightboxPhoto(null);
     setLeavingInterestIndex(null);
     setDirection('next');
     setActiveInterestIndex(index);
-  }
-
-  function openPhoto(photo: InterestPhoto, trigger: HTMLButtonElement) {
-    lastPhotoRef.current = trigger;
-    setLightboxPhoto(photo);
-  }
-
-  function handleFocusBackdropClick(event: MouseEvent<HTMLElement>) {
-    if (event.target === event.currentTarget || !lightboxPhoto) closeInterest();
   }
 
   return <main className="carousel-detail interests-detail">
@@ -275,19 +169,17 @@ export function InterestsDetailScene() {
         </aside>
       </div>
     </section>
-    {activeInterestIndex !== null && <section ref={focusBackdropRef} className="interests-focus-backdrop" aria-label="兴趣内容" onClick={handleFocusBackdropClick}>
+    {activeInterestIndex !== null && <section ref={focusBackdropRef} className="interests-focus-backdrop" aria-label="兴趣内容" onClick={closeInterest}>
       <button type="button" className="mobile-only mobile-interest-return" onClick={event => { event.stopPropagation(); closeInterest(); }}>← 返回兴趣爱好</button>
       <div className="interests-focus-stage">
         {leavingInterestIndex !== null && <InterestPage
           index={leavingInterestIndex}
           motion={direction === 'next' ? 'is-leaving-left' : 'is-leaving-right'}
-          onPhotoOpen={openPhoto}
         />}
         <InterestPage
           key={activeInterestIndex}
           index={activeInterestIndex}
           motion={direction === 'next' ? 'is-entering-right' : 'is-entering-left'}
-          onPhotoOpen={openPhoto}
         />
       </div>
       {activeInterestIndex > 0 && <button
@@ -303,15 +195,5 @@ export function InterestsDetailScene() {
         onClick={event => { event.stopPropagation(); navigate(1); }}
       >›</button>}
     </section>}
-    {lightboxPhoto && <div
-      className="interests-lightbox"
-      role="presentation"
-      onClick={event => { event.stopPropagation(); if (event.target === event.currentTarget) closeLightbox(); }}
-    >
-      <div ref={lightboxRef} className="interests-lightbox-image" role="dialog" aria-modal="true" aria-label={lightboxPhoto.alt} tabIndex={-1} onClick={event => event.stopPropagation()}>
-        <button type="button" className="mobile-only mobile-overlay-close" aria-label="关闭放大照片" onClick={closeLightbox}>×</button>
-        <img src={lightboxPhoto.src} alt={lightboxPhoto.alt} width={lightboxPhoto.width} height={lightboxPhoto.height} decoding="async"/>
-      </div>
-    </div>}
   </main>;
 }
