@@ -32,7 +32,6 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning={process.env.NODE_ENV === 'development'}>
       <head>
         <link rel="preload" href="/fonts/wenkai-light-map.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/fonts/cormorant.css" />
       </head>
       <body>{children}<GlobalBgmPlayer /><PortfolioCursor /></body>
     </html>

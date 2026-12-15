@@ -13,11 +13,22 @@ export function HomeFacilityArtwork({ id, src, living }: { id: string; src: stri
     let active = true;
     // One missing cabin or horse should never leave a half-painted ride.
     const images = layers.current.querySelectorAll<HTMLImageElement | SVGImageElement>('img, image');
-    const pending = Array.from(images, element => {
-      if (element instanceof HTMLImageElement) return element.decode();
-      const image = new Image();
-      image.src = element.href.baseVal;
-      return image.decode();
+    const pending = Array.from(images, async element => {
+      const svg = element instanceof SVGImageElement;
+      const image = svg ? new Image() : element;
+      if (svg) image.src = element.href.baseVal;
+      try {
+        await image.decode();
+      } catch {
+        // Give a transient CDN error one retry without delaying the printed map.
+        await new Promise(resolve => setTimeout(resolve, 1200));
+        if (!active) return;
+        const retry = new URL(image.src);
+        retry.searchParams.set('retry', '1');
+        image.src = retry.href;
+        await image.decode();
+        if (svg && active) element.setAttribute('href', image.src);
+      }
     });
     void Promise.all(pending).then(() => {
       if (active) setReady(true);

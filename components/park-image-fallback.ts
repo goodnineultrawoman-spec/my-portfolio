@@ -6,7 +6,8 @@ export function retryParkImage(event: SyntheticEvent<HTMLElement>) {
 }
 
 export function retryImage(image: EventTarget) {
-  if (!(image instanceof HTMLImageElement)) return;
+  // Animated map layers manage their own retry before switching from static art.
+  if (!(image instanceof HTMLImageElement) || image.closest('.map-facility-animated')) return;
   const src = image.currentSrc || image.src;
   if (!src.endsWith('.webp') || image.dataset.retried) return;
   const backup = src.replace(/\/snack-detail\/(?=popcorn|soda|ice-cream|hot-dog)/, '/illustrations/').replace(/\.webp$/, '.png');

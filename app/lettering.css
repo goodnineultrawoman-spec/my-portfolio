@@ -1,4 +1,10 @@
 @font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: 'WenKai Light';
   src: url('/fonts/wenkai-light-reading.woff2') format('woff2');
   font-display: swap;
