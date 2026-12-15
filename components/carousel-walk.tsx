@@ -34,6 +34,8 @@ export function CarouselWalk({ mapRef, paint }: {
     const home = map.closest<HTMLElement>('.map-home')!;
     const canvas = home.querySelector<HTMLElement>('.map-composition')!;
     const stage = walk.querySelector<HTMLElement>('.walk-stage')!;
+    const hint = walk.querySelector<HTMLElement>('.walk-hint')!;
+    const notes = [...canvas.querySelectorAll<HTMLElement>('.map-note')];
     const art = walk.querySelector<HTMLElement>('.walk-art')!;
     const entries = Array.from(walk.querySelectorAll<HTMLElement>('.walk-chapter'));
     const horses = Array.from(art.querySelectorAll<HTMLElement>('.horse-track'));
@@ -65,13 +67,24 @@ export function CarouselWalk({ mapRef, paint }: {
     const scenery = setupScenery(walk);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let start = 0, distance = 1, dx = 0, dy = 0, scale = 1, travel = 1;
+    let overviewScale = 1, overviewShift = 0;
     let boundaries: number[] = [];
     let active = -1;
     let frame = 0;
 
+    function frameMap(t: number) {
+      canvas.style.transform = t ? `translateY(${overviewShift * t}px) scale(${1 + (overviewScale - 1) * t})` : '';
+      home.style.setProperty('--cover', String(1 - ease(t * 2)));
+    }
+
     function draw() {
       frame = 0;
-      const y = window.scrollY - start;
+      // Scroll offsets can be rounded to the nearest device pixel at a snap point.
+      const y = window.scrollY > start + 1 ? window.scrollY - start : 0;
+      const overview = window.scrollY >= start - 1;
+      frameMap(overview ? 1 : ease(window.scrollY / start));
+      const instruction = overview ? '往下滚动，走进旋转木马 ↓' : '往下滚动，查看完整地图 ↓';
+      if (hint.textContent !== instruction) hint.textContent = instruction;
       coaster.draw(y, reduced.matches);
       scenery.draw(y, reduced.matches);
       const progress = Math.max(0, Math.min(1, y / distance));
@@ -110,27 +123,39 @@ export function CarouselWalk({ mapRef, paint }: {
       // Match the actual painted square, including the phone's independent scale.
       map.style.transform = '';
       art.style.transform = '';
+      const base = home.getBoundingClientRect();
+      const pin = stage.getBoundingClientRect();
+      const bounds = walk.getBoundingClientRect();
+      start = bounds.top + window.scrollY;
+      // Fit the artwork and its outlying labels together, leaving the hint clear.
+      frameMap(0);
+      const box = canvas.getBoundingClientRect();
+      const parts = [map, ...notes].map(el => el.getBoundingClientRect());
+      const top = Math.min(...parts.map(rect => rect.top));
+      const bottom = Math.max(...parts.map(rect => rect.bottom));
+      const gap = Math.max(12, pin.height * .04);
+      const available = Math.max(1, pin.height - 2 * gap - hint.offsetHeight);
+      overviewScale = Math.min(.96, available / (bottom - top));
+      overviewShift = gap + (available - (bottom - top) * overviewScale) / 2
+        - (box.top - base.top) - (top - box.top) * overviewScale;
+      // Use the fitted carousel as the origin of the next zoom.
+      frameMap(1);
       const painted = map.querySelector<HTMLElement>(matchMedia('(max-width: 700px)').matches
         ? '.mobile-map-art .home-carousel-art' : '.map-fold-print .home-carousel-art');
       const source = (painted || map.querySelector('.map-canvas .map-facility-carousel')!).getBoundingClientRect();
-      const base = home.getBoundingClientRect();
       const sheet = map.getBoundingClientRect();
       const target = art.getBoundingClientRect();
-      const pin = stage.getBoundingClientRect();
       const cx = source.left + source.width / 2;
       const cy = source.top + source.height / 2;
-      start = Math.max(0, base.height - pin.height);
-      home.style.top = `-${start}px`;
-      map.style.transformOrigin = `${cx - sheet.left}px ${cy - sheet.top}px`;
+      map.style.transformOrigin = `${(cx - sheet.left) / overviewScale}px ${(cy - sheet.top) / overviewScale}px`;
       dx = cx - (target.left + target.width / 2);
-      dy = cy - base.top - start - (target.top - pin.top + target.height / 2);
+      dy = cy - base.top - (target.top - pin.top + target.height / 2);
       scale = Math.min(source.width, source.height) / target.width;
       const phone = window.innerWidth <= 700;
       distance = pin.height * (phone ? .56 : .83);
-      const bounds = walk.getBoundingClientRect();
       travel = Math.max(1, coaster.measure() - distance);
       scenery.measure();
-      paging.measure();
+      paging.measure(start);
       // Switch halfway between adjacent chapters as they reach the reading area.
       const focus = pin.height * (phone ? .70 : .52);
       const boxes = entries.map(entry => entry.getBoundingClientRect());
@@ -157,13 +182,16 @@ export function CarouselWalk({ mapRef, paint }: {
       reduced.removeEventListener('change', measure);
       canvas.inert = false;
       home.removeAttribute('data-walk-departing');
-      for (const key of ['top', '--walk-land', '--walk-labels']) home.style.removeProperty(key);
+      canvas.style.removeProperty('transform');
+      for (const key of ['--cover', '--walk-land', '--walk-labels']) home.style.removeProperty(key);
       map.style.removeProperty('transform');
       map.style.removeProperty('transform-origin');
     };
   }, [mapRef]);
 
   return <section className="carousel-walk about-detail" ref={walkRef} aria-label="游园作品集">
+    <div className="walk-overview" aria-hidden="true" />
+    <div className="walk-hint">往下滚动，查看完整地图 ↓</div>
     <div className="walk-stage" onErrorCapture={retryParkImage} style={{
       '--garden-paint': `url("${paint.garden}")`,
       '--valley-paint': `url("${paint.valley}")`,
@@ -176,7 +204,6 @@ export function CarouselWalk({ mapRef, paint }: {
         <FallingLeaves />
       </div>
       <div className="walk-valley" aria-hidden="true"><ValleyLife valley={paint.valley} /></div>
-      <div className="walk-hint">往下滚动，走进旋转木马 ↓</div>
       <button type="button" className="return-map" onClick={() => goToStop('')}>← 返回地图</button>
       <div className="walk-side carousel-side">
         <div className="walk-art">

@@ -9,11 +9,13 @@ body:has(.carousel-walk)::before {
   pointer-events: none;
   scroll-snap-align: start;
 }
-.carousel-walk :is(.walk-chapter, .ride-page) {
+.walk-overview { position: absolute; inset: 0 0 auto; height: 1px; }
+.carousel-walk :is(.walk-overview, .walk-chapter, .ride-page) {
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-.map-home:has(+ .carousel-walk) { position: sticky; overflow: clip; }
+.map-home:has(+ .carousel-walk) { position: sticky; top: 0; overflow: clip; }
+.map-home:has(+ .carousel-walk) .map-composition { transform-origin: top center; }
 .map-home[data-walk-departing] .map-composition { opacity: var(--walk-land); }
 .map-home[data-walk-departing] :is(.map-home-header, .map-notes, .map-connectors, .map-mobile-connectors) {
   opacity: var(--walk-labels);
@@ -25,7 +27,8 @@ body:has(.carousel-walk)::before {
   --paper: #f8f5f1;
   --spread: min(1130px, 90vw);
   position: relative;
-  margin-top: -100svh;
+  /* Leave half a screen of travel even when the entire cover already fits. */
+  margin-top: -50svh;
   pointer-events: none;
   overflow-anchor: none;
 }
@@ -89,7 +92,7 @@ body:has(.carousel-walk)::before {
 }
 [data-walk-departing] + .carousel-walk .walk-art { visibility: visible; }
 .carousel-walk .walk-hint {
-  position: absolute;
+  position: fixed;
   left: 5vw;
   bottom: max(16px, 3svh);
   color: #8b8278;
@@ -98,7 +101,7 @@ body:has(.carousel-walk)::before {
   white-space: nowrap;
   animation: directory-arrive .65s ease both;
 }
-[data-walk-departing] + .carousel-walk .walk-hint { display: none; }
+[data-walk-departing] + .carousel-walk .walk-hint { visibility: hidden; }
 .carousel-walk .return-map {
   position: absolute;
   top: 22px;
@@ -153,6 +156,7 @@ body:has(.carousel-walk)::before {
 }
 @media (max-width: 700px) {
   body:has(.map-home[data-walk-departing]) > .bgm-toggle .bgm-toggle-hint { visibility: hidden; }
+  .map-home:has(+ .carousel-walk) .map-home-header { opacity: var(--cover, 1); }
   .carousel-walk { --paper: #f7f4f0; }
   .carousel-walk .walk-garden {
     height: 32svh;

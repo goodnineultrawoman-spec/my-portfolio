@@ -1,7 +1,8 @@
 // Let the current article consume wheel input before handing off to page navigation.
 export function setupWalkPaging(walk: HTMLElement) {
   const pages = Array.from(walk.querySelectorAll<HTMLElement>('.walk-chapter, .ride-page'));
-  const readers = pages.map(page => page.querySelector<HTMLElement>('.walk-scroll')!);
+  // The cover and the full map have no inner reader.
+  const readers = [null, null, ...pages.map(page => page.querySelector<HTMLElement>('.walk-scroll'))];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let reading: HTMLElement | null = null;
@@ -21,9 +22,9 @@ export function setupWalkPaging(walk: HTMLElement) {
   let queued = 0;
   let fallback = 0;
 
-  function measure() {
+  function measure(overview: number) {
     const y = window.scrollY;
-    positions = [0, ...pages.map(page => page.getBoundingClientRect().top + y)];
+    positions = [0, overview, ...pages.map(page => page.getBoundingClientRect().top + y)];
   }
 
   function resetTurn() {
@@ -41,7 +42,7 @@ export function setupWalkPaging(walk: HTMLElement) {
 
   function activeReader() {
     const index = positions.findIndex(top => Math.abs(window.scrollY - top) < 3);
-    return readers[index - 1];
+    return readers[index];
   }
 
   function cancelReading() {
@@ -93,10 +94,10 @@ export function setupWalkPaging(walk: HTMLElement) {
     const y = destination ?? window.scrollY;
     resetTurn();
     const index = Math.max(0, positions.findLastIndex(top => top <= y + 2));
-    const next = Math.max(0, Math.min(pages.length, index + sign));
+    const next = Math.max(0, Math.min(positions.length - 1, index + sign));
     const target = positions[next];
     if (Math.abs(target - y) <= 1) return;
-    const entering = readers[next - 1];
+    const entering = readers[next];
     if (entering) entering.scrollTop = sign < 0 ? entering.scrollHeight : 0;
     destination = target;
     moving = sign;
@@ -136,7 +137,9 @@ export function setupWalkPaging(walk: HTMLElement) {
     // Separate wheel notches, a fresh trackpad stroke, and sustained scrolling
     // from the diminishing tail of a single flick.
     const renewed = delta >= 8 && delta > previousDelta * 1.6 && elapsed > 170;
-    const sustained = elapsed > 420 && delta >= (elapsed > 800 ? 6 : 18) &&
+    // One continuous trackpad stroke must settle on the overview.
+    const atOverview = destination === positions[1] || Math.abs(window.scrollY - positions[1]) < 3;
+    const sustained = !atOverview && elapsed > 420 && delta >= (elapsed > 800 ? 6 : 18) &&
       delta >= previousDelta && delta >= peak * .85;
     if (sign !== direction || gap > 110 || renewed || sustained) {
       accumulated = peak = 0;
@@ -172,7 +175,7 @@ export function setupWalkPaging(walk: HTMLElement) {
 
   // Inside a reader the browser handles native touch inertia. Only a new
   // outward swipe that starts at an edge is allowed to change chapters.
-  let touch: { panel: HTMLElement; y: number; x: number; local: boolean; intent: number } | null = null;
+  let touch: { panel: HTMLElement | null; y: number; x: number; local: boolean; intent: number } | null = null;
   function touchStart(event: TouchEvent) {
     if (event.target instanceof Element && event.target.closest('.walk-rail,video')) {
       touch = null;
@@ -180,8 +183,8 @@ export function setupWalkPaging(walk: HTMLElement) {
     }
     const panel = activeReader();
     const finger = event.touches[0];
-    touch = panel && finger && event.touches.length === 1
-      ? { panel, y: finger.clientY, x: finger.clientX, local: panel.contains(event.target as Node), intent: 0 }
+    touch = finger && event.touches.length === 1 && (panel || window.scrollY <= positions[1] + 2)
+      ? { panel, y: finger.clientY, x: finger.clientX, local: !!panel?.contains(event.target as Node), intent: 0 }
       : null;
   }
   function touchMove(event: TouchEvent) {
@@ -190,15 +193,15 @@ export function setupWalkPaging(walk: HTMLElement) {
     const dy = touch.y - finger.clientY;
     if (!touch.intent) {
       if (Math.abs(dy) < 4 || Math.abs(dy) < Math.abs(touch.x - finger.clientX)) return;
-      touch.intent = canRead(touch.panel, Math.sign(dy)) ? 1 : 2;
+      touch.intent = touch.panel && canRead(touch.panel, Math.sign(dy)) ? 1 : 2;
     }
     if (touch.intent === 1 && touch.local) return;
     if (!event.cancelable) return;
     event.preventDefault();
-    if (touch.intent === 1) {
+    if (touch.intent === 1 && touch.panel) {
       touch.panel.scrollTop += dy;
       touch.y = finger.clientY;
-    } else if (Math.abs(dy) > 38 && !canRead(touch.panel, Math.sign(dy))) {
+    } else if (Math.abs(dy) > 38 && (!touch.panel || !canRead(touch.panel, Math.sign(dy)))) {
       turn(Math.sign(dy));
       touch = null;
     }

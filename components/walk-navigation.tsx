@@ -14,7 +14,7 @@ type Stop = { id: string; title: string };
 
 export function goToStop(id: string) {
   if (!id) {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.querySelector('.walk-overview')?.scrollIntoView({ behavior: 'instant' });
     return;
   }
   const page = document.getElementById(id);
