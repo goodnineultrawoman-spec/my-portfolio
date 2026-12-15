@@ -1,3 +1,4 @@
+import { ReadingImage, useReadingArt } from './reading-art';
 import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
 import { useEffect, useRef, useState } from 'react';
@@ -15,6 +16,7 @@ const projectSubjects = ['AI 看展日记', '中国耽美文学的海外传播�
 function WorkPage({ index }: { index: number }) {
   const project = ferrisProjects[index];
   const video = useRef<HTMLVideoElement>(null);
+  const poster = useReadingArt(video, project.video ? '/assets/reading/quail-poster.webp' : undefined);
   useEffect(() => {
     const player = video.current;
     if (!player) return;
@@ -31,9 +33,9 @@ function WorkPage({ index }: { index: number }) {
       <small className="project-fields">{project.overviewSkills}</small>
       {project.tagline && <p>{project.tagline}</p>}
       <p>{project.body[0]}</p>
-      {project.image && <img className="work-cover" loading="lazy" src={project.image.src} alt={project.image.alt} />}
+      {project.image && <ReadingImage className="work-cover" src={project.image.src.replace('/my-work/', '/reading/').replace(/\.(png|jpg)$/, '.webp')} alt={project.image.alt} />}
       {project.video && <video ref={video} className="work-cover" controls playsInline preload="none"
-        src={project.video.src} poster={project.video.poster} aria-label={project.title} />}
+        src={project.video.src} poster={poster} aria-label={project.title} />}
       {project.body.slice(1).map((paragraph, n) => <p key={n}>{paragraph}</p>)}
       {project.id === 'photography' && <PhotographyCovers />}
       {project.externalLink && <a className="walk-link" href={project.externalLink.href} target="_blank" rel="noreferrer">{project.externalLink.label} ↗</a>}
@@ -52,7 +54,7 @@ function InterestPage({ index }: { index: number }) {
       <PhotoAlbum id={interestAlbums[index]} />
       {index === 0 && <div className="travel-atlas">
         <h4>我曾经去过的地方</h4>
-        <img src="/assets/interests/handdrawn-world-map-new.png" width={1774} height={887} loading="lazy" alt="标有旅行星标的手绘地图" />
+        <ReadingImage src="/assets/reading/handdrawn-world-map-new.webp" width={1774} height={887} alt="标有旅行星标的手绘地图" />
         <p>中国（20个省市及地区） · 日本 · 韩国 · 新加坡 · 英国 · 西班牙 · 葡萄牙 · 法国 · 德国 · 捷克 · 奥地利 · 匈牙利 · 意大利 · 荷兰 · 瑞士 · 挪威 · 瑞典 · 冰岛</p>
       </div>}
     </WalkReader>

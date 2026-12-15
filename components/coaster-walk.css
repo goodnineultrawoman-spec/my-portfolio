@@ -13,7 +13,7 @@
 .carousel-walk .walk-valley {
   position: absolute;
   inset: 0;
-  background: url('/assets/coaster-detail/valley.webp') center / 100% 100% no-repeat;
+  background: var(--valley-paint) center / 100% 100% no-repeat;
   filter: saturate(.55);
   opacity: calc(.84 * var(--handoff) * (1 - var(--after-ride, 0)));
 }

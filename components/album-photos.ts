@@ -12,7 +12,7 @@ function photography(id: keyof typeof photographyAlbums) {
   const album = photographyAlbums[id];
   return album.images.map((src, i) => {
     const [width, height] = albumSizes[album.english][i];
-    return { src, width, height, alt: album.chinese + '作品 ' + (i + 1) };
+    return { src, previewSrc: src.replace('-web/', '-preview/'), width, height, alt: album.chinese + '作品 ' + (i + 1) };
   });
 }
 

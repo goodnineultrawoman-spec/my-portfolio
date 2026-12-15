@@ -1,5 +1,6 @@
 import { HomeMap } from '@/components/home-map';
 import './home-opening.css';
+import './map-previews.css';
 import './interests/interests.css';
 
 // Keep the map covered from the first paint, even while the opening's JavaScript loads.

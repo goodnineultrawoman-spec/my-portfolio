@@ -1,7 +1,5 @@
 // Match the coordinate space of each watercolor so the moving details stay
 // anchored to the drawing at every aspect ratio.
-const landscape = '/assets/homepage/walk-landscapes.webp';
-const valley = '/assets/coaster-detail/valley.webp';
 
 function Flock() {
   return <g className="sky-flock" fill="#535951">
@@ -16,7 +14,7 @@ function Flock() {
   </g>;
 }
 
-export function ValleyLife() {
+export function ValleyLife({ valley }: { valley: string }) {
   return <svg className="valley-life" viewBox="0 0 1586 992" preserveAspectRatio="none">
     <defs>
       <clipPath id="wind-cloth">
@@ -35,7 +33,7 @@ export function ValleyLife() {
   </svg>;
 }
 
-function Swan({ rear }: { rear?: boolean }) {
+function Swan({ rear, landscape }: { rear?: boolean; landscape: string }) {
   const id = rear ? 'far-swan' : 'near-swan';
   return <g className={id}>
     <g className="swan-drift">
@@ -59,7 +57,7 @@ function Swan({ rear }: { rear?: boolean }) {
   </g>;
 }
 
-export function LakeLife() {
+export function LakeLife({ landscape }: { landscape: string }) {
   return <svg className="lake-life" viewBox="0 0 1024 502" preserveAspectRatio="none">
     <defs>
       <linearGradient id="feathers" x2="0" y2="1">
@@ -80,8 +78,8 @@ export function LakeLife() {
       <image href={landscape} width="1024" height="1536" transform="translate(0 -394) scale(1 2.25)" opacity=".86"/>
       <path d="M137 413l55 3 -23 2m39 11l33 -2m-16 15l48 2m-18 -43l54 2m-148 -14l60 2m4 20l26 2m27 13l60 3" fill="none" stroke="#fffdfa" strokeWidth="1.5" opacity=".56"/>
     </g>
-    <g transform="translate(190 419)"><Swan rear /></g>
-    <g transform="translate(289 436)"><Swan /></g>
+    <g transform="translate(190 419)"><Swan rear landscape={landscape} /></g>
+    <g transform="translate(289 436)"><Swan landscape={landscape} /></g>
   </svg>;
 }
 

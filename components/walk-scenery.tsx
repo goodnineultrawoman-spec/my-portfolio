@@ -13,10 +13,10 @@ export const interestStops = snackInterests.map((interest, i) => ({
   id: i ? 'walk-interests-' + interest.id : 'walk-interests', title: interest.chineseTitle,
 }));
 
-export function WalkScenery() {
+export function WalkScenery({ landscape }: { landscape: string }) {
   return <>
     {['lake', 'picnic', 'evening'].map(theme => <div className={'walk-landscape ' + theme} aria-hidden="true" key={theme}>
-      <div className="walk-paint">{theme === 'lake' ? <LakeLife /> : <GardenLife evening={theme === 'evening'} />}</div><div className="walk-corner" /><div className="walk-light" />
+      <div className="walk-paint">{theme === 'lake' ? <LakeLife landscape={landscape} /> : <GardenLife evening={theme === 'evening'} />}</div><div className="walk-corner" /><div className="walk-light" />
     </div>)}
     <div className="park-art park-wheel" inert>
       <FerrisWheelArtwork renderCabin={(index, src) => {

@@ -304,7 +304,8 @@ export function HomeScrollOpening({ mapRef, onStart, onFinish }: OpeningProps) {
 
     const reduce = () => { if (reducedMotion.matches) finish(); };
     reducedMotion.addEventListener('change', reduce);
-    const preloading = setTimeout(play, 1300);
+    // The print already has a small, local copy of every layer.
+    const preloading = setTimeout(play, 350);
     onStart();
     paint(0);
     // The animated layers upgrade independently. Only wait for the six printed images.

@@ -25,6 +25,14 @@
   vertical-align: -.2em;
   max-width: 100%;
 }
+.hand-caption {
+  display: block;
+  font: italic 400 .76em/1.3 var(--english);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.hand-title:has(> img[data-painted]) .hand-caption { opacity: 0; }
+.hand-title > img:not([data-painted]) { opacity: 0; }
 .hand-title > img {
   position: absolute;
   top: -.22em;

@@ -74,7 +74,7 @@
 .walk-paint,.walk-corner,.lake::before {
   position: absolute;
   inset: 0;
-  background: url('/assets/homepage/walk-landscapes.webp') 0 var(--band) / 100% 306% no-repeat;
+  background: var(--landscape-paint) 0 var(--band) / 100% 306% no-repeat;
   filter: saturate(.74);
   opacity: .9;
 }
@@ -267,4 +267,17 @@ video.work-cover { width: auto; max-width: 100%; aspect-ratio: 9/16; margin-inli
 }
 @media (prefers-reduced-motion: reduce) {
   .park-art { transform: none; }
+}
+
+/* The map and its close-up share the same light first print. */
+.walk-stage .walk-art:not([data-painted]) { background: var(--sketch-carousel-home) center / contain no-repeat; }
+.walk-stage .ride-track:not([data-painted]) { background: var(--sketch-coaster-home) center / contain no-repeat; }
+.walk-stage .park-wheel:not([data-painted]) { background: var(--sketch-ferris-home) center / contain no-repeat; }
+.walk-stage .park-snack:not([data-painted]) { background: var(--sketch-snack-home) center / contain no-repeat; }
+.walk-stage .park-contact:not([data-painted]) {
+  aspect-ratio: 1122 / 1402;
+  background: var(--sketch-contact-home) center / contain no-repeat;
+}
+.walk-stage :is(.walk-art,.park-art,.ride-track):not([data-painted]) > :not(.about-horse-annotations) {
+  opacity: 0 !important;
 }

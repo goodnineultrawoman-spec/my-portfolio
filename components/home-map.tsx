@@ -1,6 +1,7 @@
 'use client';
 
 import { retryImage, retryParkImage } from './park-image-fallback';
+import { useScenery } from './reading-art';
 import { HandTitle } from './hand-title';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -60,6 +61,7 @@ export function HomeMap() {
   const [approachingFacility, setApproachingFacility] = useState<string | null>(null);
   const [living, setLiving] = useState(false);
   const [introPhase, setIntroPhase] = useState<'waiting' | 'playing' | 'ready'>('waiting');
+  const paint = useScenery(introPhase !== 'waiting');
   const mapScrollRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLAnchorElement>(null);
   const coasterRef = useRef<HTMLAnchorElement>(null);
@@ -73,6 +75,7 @@ export function HomeMap() {
     // A failed first-paint request may predate React's error listener.
     mapScrollRef.current?.querySelectorAll<HTMLImageElement>('.map-canvas img').forEach(image => {
       if (image.complete && !image.naturalWidth) retryImage(image);
+      if (image.naturalWidth) image.dataset.painted = 'true';
     });
   }, []);
 
@@ -160,11 +163,14 @@ export function HomeMap() {
       </div>
     </header>
     <div className="map-composition" inert={introPhase === 'playing'}>
-      <div className="map-scroll" ref={mapScrollRef} onErrorCapture={retryParkImage}>
+      <div className="map-scroll" ref={mapScrollRef} onErrorCapture={retryParkImage}
+        onLoadCapture={event => {
+          if (event.target instanceof HTMLImageElement) event.target.dataset.painted = 'true';
+        }}>
         <div className="map-canvas" id="park-map" aria-label="手绘游园地图，五个设施分别为独立图层">
           <picture>
             <source media="(max-width: 700px)" srcSet="/assets/homepage/environment-mobile.webp"/>
-            <img className="map-environment" fetchPriority="high" src="/assets/homepage/environment-base.webp" alt="游园地图的水面、小桥、树木和小径" draggable={false}/>
+            <img className="map-environment" fetchPriority="auto" src="/assets/homepage/environment-base.webp" alt="游园地图的水面、小桥、树木和小径" draggable={false}/>
           </picture>
           {layout.layers_bottom_to_top.map(layer => {
             const facility = facilityBySource[layer.name];
@@ -178,7 +184,7 @@ export function HomeMap() {
             } as CSSProperties;
             const src = `/assets/homepage/${facility.id}-home.webp`;
             const image = <>
-              <img className="map-facility-original" fetchPriority="high" src={src} alt="" draggable={false}/>
+              <img className="map-facility-original" width={layer.destination_size[0]} height={layer.destination_size[1]} fetchPriority="low" src={src} alt="" draggable={false}/>
               {phone && facility.id !== 'contact' && <span className="mobile-map-art"><HomeFacilityArtwork id={facility.id} src={src} living={living}/></span>}
             </>;
             const className = `map-facility map-facility-${facility.id}${activeFacility === facility.id || approachingFacility === facility.id ? ' is-active' : ''}${approachingFacility === facility.id ? ' is-approaching' : ''}`;
@@ -256,6 +262,6 @@ export function HomeMap() {
     </div>
     {introPhase !== 'ready' && <HomeScrollOpening mapRef={mapScrollRef} onStart={startOpening} onFinish={finishOpening}/>}
   </main>
-  {introPhase === 'ready' && <CarouselWalk mapRef={mapScrollRef}/>}
+  {introPhase === 'ready' && <CarouselWalk mapRef={mapScrollRef} paint={paint}/>}
   </>;
 }

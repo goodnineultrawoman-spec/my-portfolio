@@ -47,7 +47,7 @@ body:has(.carousel-walk)::before {
 }
 .carousel-walk .walk-garden > div {
   position: absolute;
-  background: url('/assets/carousel-detail/garden-edge.webp') no-repeat;
+  background: var(--garden-paint) no-repeat;
   background-size: 100% 100%;
 }
 .carousel-walk .garden-left {

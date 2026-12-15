@@ -39,9 +39,22 @@ export function PhotographyCovers() {
 
 function Print({ photo }: { photo: Photo }) {
   const ratio = photo.width / photo.height;
+  const [loaded, setLoaded] = useState('');
+  useEffect(() => {
+    let active = true;
+    const full = new Image();
+    full.src = photo.src;
+    void full.decode().then(() => {
+      if (active) setLoaded(photo.src);
+    }).catch(() => { /* The lighter print remains visible. */ });
+    return () => { active = false; };
+  }, [photo.src]);
   return <div className="shot">
     <div className="print" style={{ width: `min(100cqw, ${100 * ratio}cqh)`, aspectRatio: ratio }}>
-      <img src={photo.src} width={photo.width} height={photo.height} draggable={false} alt={photo.alt} />
+      <img src={loaded === photo.src ? photo.src : photo.previewSrc}
+        onError={event => {
+          if (event.currentTarget.src !== new URL(photo.src, document.baseURI).href) event.currentTarget.src = photo.src;
+        }} width={photo.width} height={photo.height} draggable={false} alt={photo.alt} />
       <i className="corner" /><i className="corner" /><i className="corner" /><i className="corner" />
     </div>
   </div>;
@@ -108,7 +121,11 @@ function AlbumViewer({ id, trigger, dismiss }: ViewerProps) {
   // Only load the neighbours of the current print, never the entire collection.
   useEffect(() => {
     for (const photo of [photos[index - 1], photos[index + 1]]) {
-      if (photo) new Image().src = photo.src;
+      if (photo) {
+        const neighbour = new Image();
+        neighbour.fetchPriority = 'low';
+        neighbour.src = photo.previewSrc;
+      }
     }
   }, [index, photos]);
 

@@ -3,7 +3,7 @@
 import { retryParkImage } from './park-image-fallback';
 import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import { CoasterReading, CoasterStage, setupCoaster } from './coaster-walk';
 import { setupWalkPaging } from './walk-paging';
 import { CarouselArtwork } from '@/components/carousel-artwork';
@@ -22,7 +22,10 @@ function ease(progress: number) {
   return t * t * (3 - 2 * t);
 }
 
-export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | null> }) {
+export function CarouselWalk({ mapRef, paint }: {
+  mapRef: RefObject<HTMLDivElement | null>;
+  paint: { garden: string; valley: string; landscape: string };
+}) {
   const walkRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -35,6 +38,18 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
     const entries = Array.from(walk.querySelectorAll<HTMLElement>('.walk-chapter'));
     const horses = Array.from(art.querySelectorAll<HTMLElement>('.horse-track'));
     const labels = Array.from(art.querySelectorAll<HTMLElement>('.about-horse-annotation'));
+    // Keep a complete sketch under each attraction while its layers arrive.
+    const pending = new AbortController();
+    for (const group of stage.querySelectorAll<HTMLElement>('.walk-art, .park-art')) {
+      const layers = [...group.querySelectorAll<HTMLImageElement>('img:not(.hand-title img)')];
+      const update = () => {
+        if (layers.every(image => image.complete && image.naturalWidth)) {
+          group.dataset.painted = 'true';
+        }
+      };
+      group.addEventListener('load', update, { capture: true, signal: pending.signal });
+      update();
+    }
     const back = walk.querySelector<HTMLButtonElement>('.return-map')!;
     const coaster = setupCoaster(walk);
     const paging = setupWalkPaging(walk);
@@ -124,6 +139,7 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
     window.addEventListener('scroll', schedule, { passive: true });
     reduced.addEventListener('change', measure);
     return () => {
+      pending.abort();
       paging.dispose();
       coaster.dispose();
       observer.disconnect();
@@ -139,14 +155,18 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
   }, [mapRef]);
 
   return <section className="carousel-walk about-detail" ref={walkRef} aria-label="游园作品集">
-    <div className="walk-stage" onErrorCapture={retryParkImage}>
+    <div className="walk-stage" onErrorCapture={retryParkImage} style={{
+      '--garden-paint': `url("${paint.garden}")`,
+      '--valley-paint': `url("${paint.valley}")`,
+      '--landscape-paint': `url("${paint.landscape}")`,
+    } as CSSProperties}>
       <div className="walk-garden" aria-hidden="true">
         <div className="garden-left" />
         <div className="garden-lamp" />
         <div className="garden-branch" />
         <FallingLeaves />
       </div>
-      <div className="walk-valley" aria-hidden="true"><ValleyLife /></div>
+      <div className="walk-valley" aria-hidden="true"><ValleyLife valley={paint.valley} /></div>
       <div className="walk-hint">往下滚动，走进旋转木马 ↓</div>
       <button type="button" className="return-map" onClick={() => goToStop('')}>← 返回地图</button>
       <div className="walk-side carousel-side">
@@ -169,7 +189,7 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
         </div>
       </div>
       <CoasterStage />
-      <WalkScenery />
+      <WalkScenery landscape={paint.landscape} />
       <WalkHeading />
     </div>
     <div className="walk-reading">

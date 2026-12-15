@@ -1,3 +1,4 @@
+import { ReadingImage } from './reading-art';
 import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
 import { WalkPagination } from './walk-navigation';
@@ -12,7 +13,8 @@ const midpoint = (couplings[0] + couplings[couplings.length - 1]) / 2;
 export function CoasterStage() {
   return <div className="walk-side ride-side" inert>
     <svg className="ride-track" viewBox="0 0 1448 1086" aria-hidden="true">
-      <image href="/assets/coaster-detail/coaster-track-motion.webp" width="1448" height="1086" />
+      <image onLoad={event => event.currentTarget.ownerSVGElement?.setAttribute('data-painted', 'true')}
+        href="/assets/coaster-detail/coaster-track-motion.webp" width="1448" height="1086" />
       <path className="ride-rail" fill="none" stroke="none"
         d="M 91 463 C 206 279 290 143 400 143 C 546 143 726 440 911 440 C 1040 440 1157 300 1263 300 C 1348 300 1380 358 1390 448" />
       {couplings.slice(1).map((end, index) => {
@@ -47,8 +49,8 @@ export function CoasterReading() {
             {renderEmphasis(text, section.emphasis ?? [], `${anchor}-${line}`)}
           </p>)}
           {section.illustrations && <div className="ride-figures">
-            {section.illustrations.map(image => <img key={image.file} alt={image.alt}
-              src={`/assets/coaster-detail/${image.file}`} width={1672} height={941} loading="lazy" decoding="async" />)}
+            {section.illustrations.map(image => <ReadingImage key={image.file} alt={image.alt}
+              src={`/assets/reading/${image.file.replace('/', '-')}`} width={1672} height={941} />)}
           </div>}
           {section.links && <>
             <p>{renderEmphasis(item.summary, item.summaryEmphasis, anchor)}</p>
