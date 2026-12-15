@@ -1,5 +1,7 @@
 'use client';
 
+import { retryImage, retryParkImage } from './park-image-fallback';
+import { HandTitle } from './hand-title';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
@@ -53,7 +55,6 @@ const mobileStops: Record<string, { x: number; y: number; width: number; label: 
 
 export function HomeMap() {
   const phone = usePhoneLayout();
-  const [phoneArtReady, setPhoneArtReady] = useState(false);
   const router = useRouter();
   const [activeFacility, setActiveFacility] = useState<string | null>(null);
   const [approachingFacility, setApproachingFacility] = useState<string | null>(null);
@@ -68,6 +69,13 @@ export function HomeMap() {
   const approachTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const approachingRef = useRef(false);
 
+  useEffect(() => {
+    // A failed first-paint request may predate React's error listener.
+    mapScrollRef.current?.querySelectorAll<HTMLImageElement>('.map-canvas img').forEach(image => {
+      if (image.complete && !image.naturalWidth) retryImage(image);
+    });
+  }, []);
+
   const startOpening = useCallback(() => setIntroPhase('playing'), []);
   const finishOpening = useCallback(() => {
     setIntroPhase('ready');
@@ -78,23 +86,6 @@ export function HomeMap() {
   useEffect(() => () => {
     if (approachTimerRef.current) clearTimeout(approachTimerRef.current);
   }, []);
-
-  useEffect(() => {
-    if (!phone) return;
-    let cancelled = false;
-    const sources = new Set(Array.from(mapScrollRef.current?.querySelectorAll('.map-canvas img[src], .map-canvas image[href]') ?? [])
-      .map(element => element instanceof HTMLImageElement ? element.currentSrc || element.src : element.getAttribute('href'))
-      .filter((src): src is string => Boolean(src)));
-    sources.add('/assets/homepage/environment-mobile.png');
-    void Promise.allSettled([
-      ...Array.from(sources, src => { const image = new Image(); image.src = src; return image.decode(); }),
-      document.fonts.ready,
-    ]).then(() => {
-      if (cancelled) return;
-      setPhoneArtReady(true);
-    });
-    return () => { cancelled = true; };
-  }, [phone]);
 
   useEffect(() => {
     const updateVisibility = () => document.documentElement.classList.toggle('homepage-hidden', document.hidden);
@@ -160,20 +151,20 @@ export function HomeMap() {
   });
 
   return <>
-  <main className={`map-home${living ? ' is-living' : ''}${phoneArtReady ? ' is-mobile-art-ready' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase}`}>
+  <main className={`map-home${living ? ' is-living' : ''}${approachingFacility ? ' is-approaching' : ''} is-intro-${introPhase}`}>
     <header className="map-home-header">
-      <img className="map-home-portrait" src="/assets/homepage/portrait-flowers.webp" alt="" aria-hidden="true" draggable={false}/>
-      <h1><span className="map-home-name-desktop"><span className="map-home-name-english">Violeta Hao</span><span className="map-home-name-chinese">郝天娇</span></span><span className="map-home-name-mobile">Tianjiao Hao</span></h1>
+      <img className="map-home-portrait" src="/assets/homepage/portrait-small.webp" alt="" aria-hidden="true" draggable={false}/>
+      <h1><span className="map-home-name-desktop"><span className="map-home-name-english"><HandTitle text="Violeta Hao" /></span><span className="map-home-name-chinese">郝天娇</span></span><span className="map-home-name-mobile"><HandTitle text="Tianjiao Hao" /></span></h1>
       <div className="map-home-corner">
         <p className="map-home-hint"><span className="map-home-hint-mobile">在地图里，选一处慢慢逛</span></p>
       </div>
     </header>
     <div className="map-composition" inert={introPhase === 'playing'}>
-      <div className="map-scroll" ref={mapScrollRef}>
+      <div className="map-scroll" ref={mapScrollRef} onErrorCapture={retryParkImage}>
         <div className="map-canvas" id="park-map" aria-label="手绘游园地图，五个设施分别为独立图层">
           <picture>
-            <source media="(max-width: 700px)" srcSet="/assets/homepage/environment-mobile.png"/>
-            <img className="map-environment" src="/assets/homepage/environment-base.png" alt="游园地图的水面、小桥、树木和小径" draggable={false}/>
+            <source media="(max-width: 700px)" srcSet="/assets/homepage/environment-mobile.webp"/>
+            <img className="map-environment" fetchPriority="high" src="/assets/homepage/environment-base.webp" alt="游园地图的水面、小桥、树木和小径" draggable={false}/>
           </picture>
           {layout.layers_bottom_to_top.map(layer => {
             const facility = facilityBySource[layer.name];
@@ -185,10 +176,10 @@ export function HomeMap() {
               height: `${layer.destination_size[1] / layout.canvas.height * 100}%`,
               '--mobile-left': `${stop.x}%`, '--mobile-top': `${stop.y}%`, '--mobile-width': `${stop.width}%`,
             } as CSSProperties;
-            const src = `/assets/homepage/${layer.file.split('/').at(-1)}`;
+            const src = `/assets/homepage/${facility.id}-home.webp`;
             const image = <>
-              <img className="map-facility-original" src={src} alt="" draggable={false}/>
-              {phone && facility.id !== 'contact' && <span className="mobile-map-art"><HomeFacilityArtwork id={facility.id} src={src} living={living && phoneArtReady}/></span>}
+              <img className="map-facility-original" fetchPriority="high" src={src} alt="" draggable={false}/>
+              {phone && facility.id !== 'contact' && <span className="mobile-map-art"><HomeFacilityArtwork id={facility.id} src={src} living={living}/></span>}
             </>;
             const className = `map-facility map-facility-${facility.id}${activeFacility === facility.id || approachingFacility === facility.id ? ' is-active' : ''}${approachingFacility === facility.id ? ' is-approaching' : ''}`;
             if (facility.id === 'carousel') return <Link key={facility.id} ref={carouselRef} href="/carousel" className={className} style={style} aria-label="进入旋转木马 · About" {...interaction(facility.id)}>{image}</Link>;
@@ -198,13 +189,13 @@ export function HomeMap() {
             return <Link key={facility.id} ref={contactRef} href="/contact" className={className} style={style} aria-label="进入联系亭 · Contact" {...interaction(facility.id)}>{image}</Link>;
           })}
         </div>
-        <div className="map-fold-intro" aria-hidden="true">
+        {!phone && introPhase !== 'waiting' && <div className="map-fold-intro" aria-hidden="true">
           {foldEdges.slice(0, -1).map((from, index) => {
             const width = foldEdges[index + 1] - from;
             return <div key={index} className={`map-fold-panel map-fold-panel-${index + 1}`} style={{ left: `${from * 100}%`, width: `${width * 100}%` }}>
               <div className="map-fold-printed-face">
                 <div className="map-fold-print" style={{ left: `${-from / width * 100}%`, width: `${100 / width}%` }}>
-                  <img className="map-fold-environment" src="/assets/homepage/environment-base.png" alt="" draggable={false}/>
+                  <img className="map-fold-environment" src="/assets/homepage/environment-base.webp" alt="" draggable={false}/>
                   {layout.layers_bottom_to_top.filter(layer => {
                     const left = layer.destination_xy[0] / layout.canvas.width;
                     const right = (layer.destination_xy[0] + layer.destination_size[0]) / layout.canvas.width;
@@ -216,14 +207,14 @@ export function HomeMap() {
                       top: `${layer.destination_xy[1] / layout.canvas.height * 100}%`,
                       width: `${layer.destination_size[0] / layout.canvas.width * 100}%`,
                       height: `${layer.destination_size[1] / layout.canvas.height * 100}%`,
-                    }}><span className="map-fold-facility-art"><HomeFacilityArtwork id={facility.id} src={`/assets/homepage/${layer.file.split('/').at(-1)}`} living={living}/></span></span>;
+                    }}><span className="map-fold-facility-art"><HomeFacilityArtwork id={facility.id} src={`/assets/homepage/${facility.id}-home.webp`} living={living}/></span></span>;
                   })}
                 </div>
               </div>
               <div className="map-fold-paper-back"/>
             </div>;
           })}
-        </div>
+        </div>}
       </div>
       <svg className="map-connectors" viewBox={`0 0 ${composition.width} ${composition.height}`} preserveAspectRatio="none" aria-hidden="true">
         {facilities.map(facility => {
@@ -254,7 +245,7 @@ export function HomeMap() {
           const content = <>
             <span className="map-note-number">{facility.number}</span>
             <span className="map-note-copy">
-              <span className="map-note-title">{facility.english}</span>
+              <span className="map-note-title"><HandTitle text={facility.english} /></span>
               <span className="map-note-rule" aria-hidden="true"/>
               <span className="map-note-subtitle">{facility.chinese}</span>
             </span>

@@ -1,3 +1,4 @@
+import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
 import { useEffect, useRef, useState } from 'react';
 import { contactMethods } from '@/data/contact-sections';
@@ -24,9 +25,9 @@ function WorkPage({ index }: { index: number }) {
     return () => observer.disconnect();
   }, []);
   return <section className="ride-page work-page" id={workStops[index].id} aria-label={project.overviewTitle}>
-    <header className="ride-company"><h2>{projectNames[index]}</h2><span>{project.overviewYear}</span></header>
+    <header className="ride-company"><h2><HandTitle text={projectNames[index]} /></h2><span>{project.overviewYear}</span></header>
     <WalkReader label={project.title}>
-      <h3><i>{project.number}</i>{projectSubjects[index]}</h3>
+      <h3><i>{project.number}</i><span>{projectSubjects[index]}</span></h3>
       <small className="project-fields">{project.overviewSkills}</small>
       {project.tagline && <p>{project.tagline}</p>}
       <p>{project.body[0]}</p>
@@ -44,9 +45,9 @@ function WorkPage({ index }: { index: number }) {
 function InterestPage({ index }: { index: number }) {
   const item = snackInterests[index];
   return <section className="ride-page interest-page" id={interestStops[index].id} aria-label={item.chineseTitle}>
-    <header className="ride-company"><h2>{item.englishTitle}</h2></header>
+    <header className="ride-company"><h2><HandTitle text={item.englishTitle} /></h2></header>
     <WalkReader label={item.chineseTitle}>
-      <h3><i>{item.number}</i>{item.chineseTitle}</h3>
+      <h3><i>{item.number}</i><span>{item.chineseTitle}</span></h3>
       <p>{item.personalText}</p>
       <PhotoAlbum id={interestAlbums[index]} />
       {index === 0 && <div className="travel-atlas">
@@ -74,7 +75,7 @@ function ContactPage() {
     timer.current = setTimeout(() => setStatus(''), 2000);
   }
   return <section className="ride-page contact-page" id="walk-contact" aria-label="联系方式">
-    <header className="ride-company"><h2>Let’s keep in touch</h2></header>
+    <header className="ride-company"><h2><HandTitle text="Let’s keep in touch" /></h2></header>
     <WalkReader label="联系信息">
       <dl>{contactMethods.map(method => <div key={method.id} className={'walk-method method-' + method.id}>
         <dt>{method.label}</dt>

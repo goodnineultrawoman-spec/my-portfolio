@@ -65,10 +65,10 @@ export function CoasterTrainArtwork({ className = 'experience-motion-svg', loop 
 
   return <svg className={className} viewBox="0 0 1448 1086" preserveAspectRatio="none" role="img" aria-label="水彩过山车轨道与行驶的小火车">
     <g transform="translate(90 40) scale(0.94)">
-      <image href={`${assetRoot}/coaster-track-motion.png`} x="0" y="0" width="1448" height="1086"/>
+      <image href={`${assetRoot}/coaster-track-motion.webp`} x="0" y="0" width="1448" height="1086"/>
       <path ref={trainPathRef} d="M 0 0 C 20 15 50 43 70 60" fill="none" stroke="none"/>
       <g ref={trainRef}>
-        <image href={`${assetRoot}/coaster-train-motion.png`} x="459" y="108" width="341" height="281"/>
+        <image href={`${assetRoot}/coaster-train-motion.webp`} x="459" y="108" width="341" height="281"/>
       </g>
     </g>
   </svg>;

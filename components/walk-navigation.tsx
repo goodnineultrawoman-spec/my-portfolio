@@ -1,9 +1,10 @@
+import { HandTitle } from './hand-title';
 import { destinations } from '@/data/navigation';
 
 export function WalkHeading() {
   return <div className="walk-headings">
     {destinations.map(item => <header className="walk-heading" key={item.id}>
-      <h2>{item.title}</h2>
+      <h2><HandTitle text={item.title} /></h2>
       <p>{item.chinese}</p>
     </header>)}
   </div>;

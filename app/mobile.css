@@ -50,11 +50,11 @@
   .map-home .map-facility > .map-facility-original { width: 100%; height: auto; object-fit: contain; animation: none; }
   .map-home .map-facility > .map-facility-original { transition: opacity .2s ease; }
   .map-home .mobile-map-art { position: absolute; inset: 0; display: block; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-  .map-home.is-mobile-art-ready .mobile-map-art { opacity: 1; }
-  .map-home.is-mobile-art-ready .map-facility:not(.map-facility-contact) > .map-facility-original { opacity: 0; }
+  .map-home .mobile-map-art:has([data-ready="true"]) { opacity: 1; }
+  .map-home .map-facility:has(.mobile-map-art [data-ready="true"]) > .map-facility-original { opacity: 0; }
   .map-home .mobile-map-art > .map-facility-original { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
   .map-home .mobile-map-art .map-facility-animated { position: absolute; inset: 0; display: block; pointer-events: none; }
-  .map-home:not(.is-mobile-art-ready) .mobile-map-art * { animation-play-state: paused; }
+  .map-home .mobile-map-art [data-ready="false"] * { animation-play-state: paused; }
   .map-home .home-carousel-art { transform: translateY(5%) scale(1.15); --horse-motion-scale: .28; }
   .map-home .home-ferris-art { container-type: inline-size; transform: scale(.95); --ferris-duration: 44s; }
   .map-home .mobile-map-art .home-coaster-art { inset: auto; left: 2.5%; top: 50%; width: 95%; height: auto; aspect-ratio: 1448 / 1086; transform: translateY(-50%); }
@@ -62,10 +62,10 @@
   .map-home .home-snack-art.interests-art { width: 100%; height: 100%; aspect-ratio: auto; }
   .map-home .home-snack-art .interests-balloons-layer { --wind-start: -1.6deg; --wind-end: 1.6deg; }
   .map-home .home-snack-art .interests-flag-layer { --wind-start: -1.7deg; --wind-end: 2.2deg; }
-  .map-home.is-mobile-art-ready .map-facility-contact > .map-facility-original { animation: mobile-contact-drift 7s ease-in-out infinite; }
+  .map-home.is-living .map-facility-contact > .map-facility-original { animation: mobile-contact-drift 7s ease-in-out infinite; }
   @keyframes mobile-contact-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
   @media (prefers-reduced-motion: reduce) {
-    .map-home.is-mobile-art-ready .map-facility-contact > .map-facility-original { animation: none; }
+    .map-home.is-living .map-facility-contact > .map-facility-original { animation: none; }
     .map-home .mobile-map-art, .map-home .map-facility > .map-facility-original { transition: none; }
   }
   .map-home .map-facility::before { inset: 0; }

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HandTitle } from './hand-title';
 import { useEffect, useRef, useState } from 'react';
 import { coasterExperiences, type CoasterExperience } from '@/data/coaster-experiences';
 import { ExperienceContent, renderEmphasis } from '@/components/experience-content';
@@ -119,7 +120,7 @@ export function ExperienceDetailScene() {
       <span className="experience-mobile-only">02 / Experience</span>
     </nav>
     <header className="detail-heading">
-      <h1 ref={headingRef} tabIndex={-1} className="type-page-title detail-heading-english">EXPERIENCE</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="type-page-title detail-heading-english"><HandTitle text="EXPERIENCE" /></h1>
       <p className="detail-heading-chinese">实习经历</p>
       <p className="detail-heading-guide">沿着轨道，看看我的经历 →</p>
     </header>

@@ -255,8 +255,8 @@
 @media (min-width: 701px) {
   .map-home { background: #f8f5f1; }
   .map-home .map-canvas { z-index: 3; background: transparent; }
-  .map-home .map-canvas .map-environment,
-  .map-home .map-canvas .map-facility > .map-facility-original { visibility: hidden; }
+  .map-home .map-scroll:has(.map-fold-intro) .map-canvas .map-environment,
+  .map-home .map-scroll:has(.map-fold-intro) .map-canvas .map-facility > .map-facility-original { visibility: hidden; }
   .map-home .map-fold-intro {
     position: absolute;
     inset: 0;
@@ -300,7 +300,10 @@
   }
   .map-home .map-fold-facility-art { position: absolute; inset: 0; display: block; transform-origin: center; }
   .map-home .map-fold-facility-art > .map-facility-original { display: block; width: 100%; height: 100%; object-fit: fill; }
-  .map-home .map-fold-facility:not(.map-facility-contact) .map-fold-facility-art > .map-facility-original { opacity: 0; }
+  .map-home .map-fold-facility-art > .map-facility-original,
+  .map-home .map-fold-facility-art > .map-facility-animated { transition: opacity .2s ease; }
+  .map-home .map-fold-facility-art:has([data-ready="true"]) > .map-facility-original,
+  .map-home .map-facility-animated[data-ready="false"] { opacity: 0; }
   .map-home .map-fold-facility.is-active {
     transform: translateY(-4px) scale(var(--hover-scale, 1.03));
     filter: brightness(1.055) contrast(1.025) drop-shadow(0 3px 5px rgb(103 84 68 / .16));
@@ -647,7 +650,7 @@
   }
   .carousel-pennant::before, .carousel-pennant::after {
     content: '';
-    background: url('/assets/carousel-detail/carousel-canopy-clean.png') center / contain no-repeat;
+    background: url('/assets/carousel-detail/carousel-canopy-clean.webp') center / contain no-repeat;
   }
   .carousel-pennant::before {
     clip-path: polygon(50.72% 5.15%, 55% 5.15%, 55% 9.7%, 51% 9.7%, 50.4% 8.5%, 50.4% 7.5%);

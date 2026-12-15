@@ -1,7 +1,7 @@
 // Match the coordinate space of each watercolor so the moving details stay
 // anchored to the drawing at every aspect ratio.
-const landscape = '/assets/homepage/walk-landscapes.png';
-const valley = '/assets/coaster-detail/valley.png';
+const landscape = '/assets/homepage/walk-landscapes.webp';
+const valley = '/assets/coaster-detail/valley.webp';
 
 function Flock() {
   return <g className="sky-flock" fill="#535951">

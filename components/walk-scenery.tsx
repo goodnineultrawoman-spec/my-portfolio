@@ -38,7 +38,7 @@ export function WalkScenery() {
       }} />
     </div>
     <div className="park-art park-contact" inert>
-      <img src="/assets/illustrations/contact-pavilion.png" alt="水彩联系亭" />
+      <img src="/assets/illustrations/contact-pavilion.webp" alt="水彩联系亭" />
       {contactHotspots.map(item => <a key={item.id} href={item.href} aria-label={item.actionLabel}
         className={'pavilion-' + item.id} />)}
     </div>

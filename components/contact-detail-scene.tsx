@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HandTitle } from './hand-title';
 import { useEffect, useRef, useState } from 'react';
 import { contactHotspots, contactMethods } from '@/data/contact-sections';
 
@@ -45,13 +46,13 @@ export function ContactDetailScene() {
       <span>05 / Contact</span>
     </nav>
     <header className="detail-heading">
-      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english">CONTACT</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english"><HandTitle text="CONTACT" /></h1>
       <p className="detail-heading-chinese">联系我</p>
     </header>
     <section className="detail-stage" aria-label="联系亭与联系方式">
       <div className="detail-composition contact-composition">
         <div className="contact-art">
-          <img src="/assets/illustrations/contact-pavilion.png" alt="水彩联系亭" draggable={false}/>
+          <img src="/assets/illustrations/contact-pavilion.webp" alt="水彩联系亭" draggable={false}/>
           {contactHotspots.map(hotspot => <a
             key={hotspot.id}
             href={hotspot.href}

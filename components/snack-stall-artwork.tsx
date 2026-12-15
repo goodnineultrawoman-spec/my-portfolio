@@ -34,19 +34,19 @@ export function SnackStallArtwork({
   emphasizeBalloon?: boolean;
 }) {
   return <>
-    <img className="interests-cart interests-stall-back" src="/assets/snack-detail/snack-stall-base.png" alt="" aria-hidden="true" draggable={false}/>
-    <img className="interests-cart interests-stall-lower" src="/assets/snack-detail/snack-stall-base.png" alt="" aria-hidden="true" draggable={false}/>
+    <img className="interests-cart interests-stall-back" src="/assets/snack-detail/snack-stall-base.webp" alt="" aria-hidden="true" draggable={false}/>
+    <img className="interests-cart interests-stall-lower" src="/assets/snack-detail/snack-stall-base.webp" alt="" aria-hidden="true" draggable={false}/>
     {snackInterests.map(item => renderItem
       ? <span key={item.id} className="snack-artwork-item-slot">{renderItem(item, counterStyle(item.id))}</span>
       : item.id === 'balloon' ? null : <span key={item.id} className={`interests-object interests-object-${item.id}`} style={counterStyle(item.id)}>
         <img src={item.illustration} alt="" aria-hidden="true" draggable={false}/>
       </span>)}
-    <img className="interests-cart interests-stall-front" src="/assets/snack-detail/snack-stall-base.png" alt="" aria-hidden="true" draggable={false}/>
+    <img className="interests-cart interests-stall-front" src="/assets/snack-detail/snack-stall-base.webp" alt="" aria-hidden="true" draggable={false}/>
     <div className={`interests-balloons-placement${emphasizeBalloon ? ' is-emphasized' : ''}`} aria-hidden="true">
-      <img className="interests-balloons-layer" src="/assets/snack-detail/snack-balloons.png" alt="" draggable={false}/>
+      <img className="interests-balloons-layer" src="/assets/snack-detail/snack-balloons.webp" alt="" draggable={false}/>
     </div>
     <div className="interests-flag-placement" aria-hidden="true">
-      <img className="interests-flag-layer" src="/assets/snack-detail/snack-flag.png" alt="" draggable={false}/>
+      <img className="interests-flag-layer" src="/assets/snack-detail/snack-flag.webp" alt="" draggable={false}/>
     </div>
   </>;
 }

@@ -1,3 +1,4 @@
+import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
 import { WalkPagination } from './walk-navigation';
 import { coasterExperiences } from '@/data/coaster-experiences';
@@ -11,7 +12,7 @@ const midpoint = (couplings[0] + couplings[couplings.length - 1]) / 2;
 export function CoasterStage() {
   return <div className="walk-side ride-side" inert>
     <svg className="ride-track" viewBox="0 0 1448 1086" aria-hidden="true">
-      <image href="/assets/coaster-detail/coaster-track-motion.png" width="1448" height="1086" />
+      <image href="/assets/coaster-detail/coaster-track-motion.webp" width="1448" height="1086" />
       <path className="ride-rail" fill="none" stroke="none"
         d="M 91 463 C 206 279 290 143 400 143 C 546 143 726 440 911 440 C 1040 440 1157 300 1263 300 C 1348 300 1380 358 1390 448" />
       {couplings.slice(1).map((end, index) => {
@@ -19,7 +20,7 @@ export function CoasterStage() {
         const width = end - start;
         return <g key={end} className="ride-car">
           <svg x={-width / 2} y={-84} width={width} height="100" viewBox={`${start} -84 ${width} 100`} overflow="hidden">
-            <image href="/assets/coaster-detail/coaster-train-motion.png" width="341" height="281"
+            <image href="/assets/coaster-detail/coaster-train-motion.webp" width="341" height="281"
               transform="rotate(-41) translate(-30 -55)" />
           </svg>
         </g>;
@@ -37,11 +38,11 @@ export function CoasterReading() {
       const next = coasterExperiences[company + 1];
       return <section className="ride-page coaster-page" key={anchor} id={anchor} aria-labelledby={`${anchor}-title`}>
         <header className="ride-company">
-          <h2>{item.company}</h2>
+          <h2><HandTitle text={item.company} /></h2>
           <span>{item.role}　·　{item.period}</span>
         </header>
         <WalkReader label={section.title}>
-          <h3 id={`${anchor}-title`}><i>{section.number}</i>{section.title}</h3>
+          <h3 id={`${anchor}-title`}><i>{section.number}</i><span>{section.title}</span></h3>
           {section.paragraphs?.map((text, line) => <p key={line}>
             {renderEmphasis(text, section.emphasis ?? [], `${anchor}-${line}`)}
           </p>)}

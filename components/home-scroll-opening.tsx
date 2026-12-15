@@ -307,17 +307,9 @@ export function HomeScrollOpening({ mapRef, onStart, onFinish }: OpeningProps) {
     const preloading = setTimeout(play, 1300);
     onStart();
     paint(0);
-    const mobile = window.matchMedia('(max-width: 700px)').matches;
-    const selector = mobile ? '.map-canvas img' : '.map-fold-intro img, .map-fold-intro image[href]';
-    const artwork = Array.from(map.querySelectorAll(selector), element =>
-      element instanceof HTMLImageElement ? element.currentSrc || element.src : element.getAttribute('href'));
-    const sources = new Set(artwork);
-    void Promise.allSettled(Array.from(sources, source => {
-      if (!source) return;
-      const image = new Image();
-      image.src = source;
-      return image.decode();
-    })).then(play);
+    // The animated layers upgrade independently. Only wait for the six printed images.
+    const artwork = map.querySelectorAll<HTMLImageElement>('.map-canvas .map-environment, .map-facility > .map-facility-original');
+    void Promise.allSettled(Array.from(artwork, image => image.decode())).then(play);
 
     return () => {
       cancelled = true;

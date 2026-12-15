@@ -1,5 +1,7 @@
 'use client';
 
+import { retryParkImage } from './park-image-fallback';
+import { HandTitle } from './hand-title';
 import { WalkReader } from './walk-reader';
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { CoasterReading, CoasterStage, setupCoaster } from './coaster-walk';
@@ -137,7 +139,7 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
   }, [mapRef]);
 
   return <section className="carousel-walk about-detail" ref={walkRef} aria-label="游园作品集">
-    <div className="walk-stage">
+    <div className="walk-stage" onErrorCapture={retryParkImage}>
       <div className="walk-garden" aria-hidden="true">
         <div className="garden-left" />
         <div className="garden-lamp" />
@@ -161,7 +163,7 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
           <div className="about-horse-annotations" aria-hidden="true">
             {carouselChapters.map(item => <span key={item.id}
               className={`about-horse-annotation about-horse-annotation-${item.number}`}>
-              {item.englishTitle} <span>→</span>
+              <HandTitle text={item.englishTitle} /> <span>→</span>
             </span>)}
           </div>
         </div>
@@ -173,10 +175,10 @@ export function CarouselWalk({ mapRef }: { mapRef: RefObject<HTMLDivElement | nu
     <div className="walk-reading">
       <div className="ride-reading about-reading">
       {carouselChapters.map((item, index) => <div key={item.id} id={`walk-${item.id}`} className={`ride-page walk-chapter walk-${item.id}`}>
-        <header className="ride-company"><h2>{item.englishTitle}</h2></header>
+        <header className="ride-company"><h2><HandTitle text={item.englishTitle} /></h2></header>
         <WalkReader className="about-copy" label={item.chineseTitle}>
         <div className="ride-copy">
-          <h3><i>{item.number}</i>{item.chineseTitle}</h3>
+          <h3><i>{item.number}</i><span>{item.chineseTitle}</span></h3>
         </div>
         <div className={`directory-entry directory-entry-${item.id} is-active`}>
           <div className="directory-detail">

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HandTitle } from './hand-title';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { snackInterests } from '@/data/snack-interests';
 import { interestAlbums } from './album-photos';
@@ -120,7 +121,7 @@ export function InterestsDetailScene() {
       <span>04 / Interests</span>
     </nav>
     <header className="detail-heading">
-      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english">INTERESTS</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english"><HandTitle text="INTERESTS" /></h1>
       <p className="detail-heading-chinese">兴趣爱好</p>
       <p className="detail-heading-guide">点点气球和零食，看看我喜欢什么 →</p>
     </header>

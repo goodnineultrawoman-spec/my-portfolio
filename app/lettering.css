@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'WenKai Light';
+  src: url('/fonts/wenkai-light-reading.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'WenKai Light';
+  src: url('/fonts/wenkai-light-map.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+4E00,U+4E50,U+4E60,U+4E8E,U+4F5C,U+5173,U+5174,U+5386,U+54C1,U+56FE,U+5728,U+5730,U+5904,U+5929,U+597D,U+5A07,U+5B9E,U+5F0F,U+6162,U+6211,U+64AD,U+653E,U+65B9,U+70B9,U+7231,U+7684,U+7CFB,U+7ECF,U+8054,U+8DA3,U+8FD9,U+9009,U+901B,U+90DD,U+91CC,U+97F3,U+FF0C,U+FF5E;
+}
+
+/* 100px em, 12px side bearings and full room for the pen's descenders. */
+.hand-title {
+  display: inline-block;
+  position: relative;
+  height: 1em;
+  vertical-align: -.2em;
+  max-width: 100%;
+}
+.hand-title > img {
+  position: absolute;
+  top: -.22em;
+  left: -.12em;
+  width: calc(100% + .24em);
+  max-width: none;
+  height: auto;
+}
+.map-note .hand-title, .map-home-header .hand-title {
+  filter: sepia(.4) saturate(.7);
+}
+.map-note.is-active .hand-title { filter: brightness(.8); }
+.ride-company h2 .cn-company {
+  font: 400 clamp(15px, 1.25vw, 21px)/1.3 var(--serif);
+  letter-spacing: .07em;
+  opacity: .73;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+.map-home-name-chinese, .map-note-subtitle, .walk-heading p,
+.cn-company > span, .ride-copy > h3 > span {
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+.detail-heading-chinese { transform: skewX(-6deg); }
+@media (forced-colors: active) {
+  .hand-title { background: Canvas; }
+}

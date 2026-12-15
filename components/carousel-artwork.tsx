@@ -10,15 +10,15 @@ export function CarouselArtwork({
   renderHorseControl?: (number: typeof horseNumbers[number]) => ReactNode;
 }) {
   return <>
-    <img className="carousel-static" src="/assets/carousel-detail/carousel-static-base.png" alt="" aria-hidden="true" draggable={false}/>
-    <img className="carousel-front-poles" src="/assets/carousel-detail/carousel-front-poles.png" alt="" aria-hidden="true" draggable={false}/>
+    <img className="carousel-static" src="/assets/carousel-detail/carousel-static-base.webp" alt="" aria-hidden="true" draggable={false}/>
+    <img className="carousel-front-poles" src="/assets/carousel-detail/carousel-front-poles.webp" alt="" aria-hidden="true" draggable={false}/>
     {horseNumbers.map(number => <div key={number} className={`horse-track horse-track-${number}${horseClassName?.(number) ?? ''}`}>
       <div className="horse-moving">
-        <img className="horse-illustration" src={`/assets/carousel-detail/horse-front-${number}.png`} alt="" aria-hidden="true" draggable={false}/>
+        <img className="horse-illustration" src={`/assets/carousel-detail/horse-front-${number}.webp`} alt="" aria-hidden="true" draggable={false}/>
         {renderHorseControl?.(number)}
       </div>
     </div>)}
-    <img className="carousel-canopy" src="/assets/carousel-detail/carousel-canopy-clean.png" alt="" aria-hidden="true" draggable={false}/>
+    <img className="carousel-canopy" src="/assets/carousel-detail/carousel-canopy-clean.webp" alt="" aria-hidden="true" draggable={false}/>
     <span className="carousel-pennant" aria-hidden="true"/>
   </>;
 }

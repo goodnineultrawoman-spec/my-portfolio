@@ -14,14 +14,15 @@
 .walk-heading h2 {
   color: #52665e;
   margin: 0;
-  font: 400 clamp(28px, 2.65vw, 46px)/1.16 var(--english);
-  letter-spacing: .04em;
+  font: 400 clamp(28px, 2.43vw, 42px)/1.2 var(--english);
+  letter-spacing: .01em;
 }
 .walk-heading p {
   color: var(--type-heading);
-  margin: 6px 0 0;
-  font: 400 clamp(13px, 1.1vw, 18px)/1.4 var(--serif);
-  letter-spacing: .2em;
+  margin: 7px 0 0;
+  font: 400 clamp(12px, .972vw, 16px)/1.4 var(--serif);
+  opacity: .78;
+  letter-spacing: .19em;
 }
 .carousel-walk .walk-stage .return-map {
   z-index: 2;
@@ -73,7 +74,7 @@
 .walk-paint,.walk-corner,.lake::before {
   position: absolute;
   inset: 0;
-  background: url('/assets/homepage/walk-landscapes.png') 0 var(--band) / 100% 306% no-repeat;
+  background: url('/assets/homepage/walk-landscapes.webp') 0 var(--band) / 100% 306% no-repeat;
   filter: saturate(.74);
   opacity: .9;
 }

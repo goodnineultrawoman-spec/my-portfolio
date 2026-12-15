@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HandTitle } from './hand-title';
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { carouselChapters, type CarouselChapter } from '@/data/carousel-chapters';
 import { CarouselArtwork } from '@/components/carousel-artwork';
@@ -106,7 +107,7 @@ export function CarouselDetailScene() {
       <span className="about-mobile-only">01 / About</span>
     </nav>
     <header className="detail-heading">
-      <h1 ref={headingRef} tabIndex={-1} className="type-page-title detail-heading-english">ABOUT ME</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="type-page-title detail-heading-english"><HandTitle text="ABOUT ME" /></h1>
       <p className="detail-heading-chinese">关于我</p>
       <p className="detail-heading-guide">点点木马，认识我一下 →</p>
     </header>

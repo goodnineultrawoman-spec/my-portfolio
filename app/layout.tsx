@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./map-demo.css";
 import "./mobile.css";
+import "./lettering.css";
 import { GlobalBgmPlayer } from "@/components/global-bgm-player";
 import { PortfolioCursor } from "@/components/portfolio-cursor";
 
@@ -30,7 +31,7 @@ export default function RootLayout({
     // The home opening sets its clip class on <html> before hydration to prevent a map flash.
     <html lang="zh-CN" suppressHydrationWarning={process.env.NODE_ENV === 'development'}>
       <head>
-        <link rel="stylesheet" href="/fonts/xiaohe.css" />
+        <link rel="preload" href="/fonts/wenkai-light-map.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/fonts/cormorant.css" />
       </head>
       <body>{children}<GlobalBgmPlayer /><PortfolioCursor /></body>

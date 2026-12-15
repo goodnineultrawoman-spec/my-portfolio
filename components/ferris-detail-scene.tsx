@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { HandTitle } from './hand-title';
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react';
 import { ferrisProjects, type FerrisProjectId } from '@/data/ferris-projects';
 import { PhotographyCovers } from './photo-album';
@@ -112,7 +113,7 @@ export function FerrisDetailScene() {
       <span>03 / MY WORK</span>
     </nav>
     <header className="detail-heading">
-      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english">MY WORK</h1>
+      <h1 ref={headingRef} tabIndex={-1} className="detail-heading-english"><HandTitle text="MY WORK" /></h1>
       <p className="detail-heading-chinese">我的作品</p>
       <p className="detail-heading-guide">点开轿厢，看看我的作品 →</p>
     </header>

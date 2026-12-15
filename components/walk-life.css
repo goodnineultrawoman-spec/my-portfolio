@@ -90,7 +90,7 @@
   .walk-stage[data-scene="evening"] .park-contact::after {
     content: '';
     position: absolute; inset: 0;
-    background: url('/assets/illustrations/contact-pavilion.png') center / contain no-repeat;
+    background: url('/assets/illustrations/contact-pavilion.webp') center / contain no-repeat;
     clip-path: inset(0 24% 83.1% 53%);
     transform-origin: 53% 10.5%;
     animation: pavilion-wind 2.6s ease-in-out infinite alternate;

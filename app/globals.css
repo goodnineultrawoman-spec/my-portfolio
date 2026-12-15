@@ -3,9 +3,9 @@
  --popover:#fcfcfa; --popover-foreground:#5e5a55; --primary:#647b83; --primary-foreground:#fff;
  --secondary:#f4f5f0; --secondary-foreground:#5e5a55; --muted:#f2f3ef; --muted-foreground:#827d75;
  --accent:#eef1ed; --accent-foreground:#5e5a55; --border:#e7e6df; --input:#e7e6df; --ring:#aabac3;
- --radius:0; --serif:'Xiaohe Simplify Serif VF','Xiaohe Simplify Serif','Songti SC','STSong','SimSun',serif;
+ --radius:0; --serif:'WenKai Light','Songti SC','STSong','SimSun',serif;
  --english:'Cormorant Garamond','EB Garamond','Baskerville','Times New Roman',serif;
- --editorial-mixed:'Cormorant Garamond','EB Garamond','Baskerville','Xiaohe Simplify Serif VF','Xiaohe Simplify Serif','Songti SC','STSong','SimSun',serif;
+ --editorial-mixed:'Cormorant Garamond','EB Garamond','Baskerville','WenKai Light','Songti SC','STSong','SimSun',serif;
  --type-page-size:34px; --type-section-size:24px; --type-primary-size:17px;
  --type-body-size:13px; --type-meta-size:12px;
  --type-page-line:1.2; --type-section-line:1.25; --type-primary-line:1.35; --type-body-line:1.8;
