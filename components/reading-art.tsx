@@ -16,11 +16,11 @@ function nameOf(src: string) {
 
 // Use a single request for both the CSS painting and its animated SVG cutouts.
 // The object URL also works with an empty or disabled HTTP cache.
-async function decodeImage(src: string, signal: AbortSignal, priority: 'high' | 'low') {
+async function decodeImage(src: string, signal: AbortSignal) {
   for (let attempt = 0; attempt < 2 && !signal.aborted; attempt++) {
     let url: string | undefined;
     try {
-      const response = await fetch(attempt ? src + '?retry=1' : src, { signal, priority });
+      const response = await fetch(attempt ? src + '?retry=1' : src, { signal, priority: 'high' });
       if (!response.ok) throw new Error(String(response.status));
       url = URL.createObjectURL(await response.blob());
       const image = new Image();
@@ -51,7 +51,7 @@ export function useScenery(enabled: boolean) {
     const controller = new AbortController();
     const { signal } = controller;
     for (const [key, src] of Object.entries(backgrounds)) {
-      void decodeImage(src, signal, key === 'garden' ? 'high' : 'low').then(url => {
+      void decodeImage(src, signal).then(url => {
         if (url && !signal.aborted) setPaint(current => ({ ...current, [key]: url }));
       });
     }
@@ -69,7 +69,7 @@ export function useReadingArt(ref: RefObject<HTMLElement | null>, src?: string) 
     const controller = new AbortController();
     const page = ref.current.closest('.ride-page') || ref.current;
     const load = () => {
-      void decodeImage(src, controller.signal, 'high').then(url => {
+      void decodeImage(src, controller.signal).then(url => {
         if (!controller.signal.aborted && url) setLoaded({ src, url });
       });
     };

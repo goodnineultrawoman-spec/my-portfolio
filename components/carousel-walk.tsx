@@ -40,6 +40,15 @@ export function CarouselWalk({ mapRef, paint }: {
     const labels = Array.from(art.querySelectorAll<HTMLElement>('.about-horse-annotation'));
     // Keep a complete sketch under each attraction while its layers arrive.
     const pending = new AbortController();
+    // Reuse the decoded map artwork while the larger animation layers load.
+    for (const print of map.querySelectorAll<HTMLImageElement>('.map-canvas .map-facility-original')) {
+      const reuse = () => {
+        const name = print.currentSrc.split('/').pop()?.split('.')[0];
+        if (name && print.naturalWidth) stage.style.setProperty('--sketch-' + name, 'url("' + print.currentSrc + '")');
+      };
+      print.addEventListener('load', reuse, { signal: pending.signal });
+      reuse();
+    }
     for (const group of stage.querySelectorAll<HTMLElement>('.walk-art, .park-art')) {
       const layers = [...group.querySelectorAll<HTMLImageElement>('img:not(.hand-title img)')];
       const update = () => {
